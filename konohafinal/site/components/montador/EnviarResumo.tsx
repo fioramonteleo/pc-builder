@@ -5,7 +5,6 @@ import { avisar } from '@/lib/avisos';
 import type { Finalidade, Selecao } from '@/lib/konoha/tipos';
 import { formatarMoeda } from '@/lib/montagem';
 import { baixarPdfEAbrirEmail, enviarMontagem } from '@/lib/enviarMontagem';
-import { registrarEnvio } from '@/lib/historicoEnvios';
 import { baixarPdfOrcamento } from '@/lib/orcamentoPdf';
 import Modal from '@/components/ui/Modal';
 
@@ -175,28 +174,14 @@ export default function EnviarResumo({
               <button type="button" className="btn btn-secundario btn-pequeno" onClick={salvarApenasPdf}>
                 📄 Só baixar PDF
               </button>
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  className="btn btn-primario btn-pequeno"
-                  onClick={() => {
-                    const nomePdf = baixarPdfEAbrirEmail(conta, selecao, finalidade, true);
-                    registrarEnvio(conta, `gmail-web-${Date.now()}`);
-                    setAberto(false);
-                    avisar(`PDF "${nomePdf}" salvo e Gmail aberto na conta ${conta}!`, { tipo: 'sucesso' });
-                  }}
-                >
-                  Enviar no Gmail + PDF
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-secundario btn-pequeno"
-                  onClick={enviarPeloGmailApi}
-                  disabled={enviando}
-                >
-                  {enviando ? 'Enviando…' : 'Envio direto (API)'}
-                </button>
-              </div>
+              <button
+                type="button"
+                className="btn btn-primario btn-pequeno"
+                onClick={enviarPeloGmailApi}
+                disabled={enviando}
+              >
+                {enviando ? 'Enviando…' : '✉️ Enviar por e-mail'}
+              </button>
             </div>
           </div>
         ) : (
