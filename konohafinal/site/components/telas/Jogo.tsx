@@ -90,7 +90,7 @@ export default function Jogo() {
         const res = registrarRecompensaJogo(usuario?.email, {
           runId: String(d.runId || ''),
           fase: Number(d.fase) || 1,
-          titulo: String(d.titulo || 'Hardware Quest'),
+          titulo: String(d.titulo || 'Konoha Hardware'),
           xp: Number(d.xp) || 0,
           kcoins: Number(d.kcoins) || 0,
           etapas: Number(d.etapas) || 1,
@@ -140,12 +140,12 @@ export default function Jogo() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--line)] pb-6">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[var(--violet)]/40 bg-[var(--violet)]/10 px-3 py-1 text-xs font-semibold text-[var(--lilac)] mb-3">
-              <span>🕹️ HARDWARE QUEST · 5 FASES</span>
+              <span>🕹️ KONOHA HARDWARE · 5 FASES</span>
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span className="text-emerald-400">Simulador Integrado</span>
             </div>
             <h1 className="titulo-tela text-3xl md:text-4xl font-extrabold text-[var(--fg)]">
-              Hardware Quest: <span className="text-[var(--violet)]">Operação Gabinete</span>
+              Konoha Hardware: <span className="text-[var(--violet)]">Operação Gabinete</span>
             </h1>
             <p className="subtitulo-tela mt-2 max-w-2xl text-[0.95rem] text-[var(--muted)]">
               Explore o interior do gabinete em visão lateral, escale os cabos, use ferramentas de bancada e resolva cinco ordens de serviço reais de manutenção de PCs.
@@ -229,7 +229,7 @@ export default function Jogo() {
             <iframe
               ref={iframeRef}
               src="/prototipo-gabinete-2d.html"
-              title="Hardware Quest — Operação Gabinete"
+              title="Konoha Hardware — Operação Gabinete"
               className="w-full h-full border-0 select-none"
               allow="autoplay; fullscreen"
               onLoad={enviarPerfilAoJogo}

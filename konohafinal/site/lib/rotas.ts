@@ -32,7 +32,7 @@ export const TELAS: { id: Tela; rotulo: string; titulo: string }[] = [
   { id: 'equipe', rotulo: 'Sobre o Projeto', titulo: 'Sobre o Projeto' },
   { id: 'aprender', rotulo: 'Desmonte e Aprenda', titulo: 'Desmonte e Aprenda · Anatomia do PC' },
   { id: 'quiz', rotulo: 'Quiz', titulo: 'Quiz de Hardware' },
-  { id: 'jogo', rotulo: 'Mini-game Gabinete', titulo: 'Hardware Quest · Operação Gabinete' },
+  { id: 'jogo', rotulo: 'Mini-game Gabinete', titulo: 'Konoha Hardware · Operação Gabinete' },
   { id: 'estrada-dados', rotulo: 'Mini-game Barramentos', titulo: 'Estrada de Dados · A Corrida dos Barramentos' },
   { id: 'batalha', rotulo: 'Batalha de PCs', titulo: 'Batalha de Computadores · Arena Konoha' },
   { id: 'circuitos', rotulo: 'Mini-game Circuit', titulo: 'Mini-game Circuit' },

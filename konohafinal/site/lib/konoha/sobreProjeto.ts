@@ -1,5 +1,5 @@
 /**
- * Dados estruturados da aba "Sobre o Projeto" — Hardware Quest / Konoha Hardware.
+ * Dados estruturados da aba "Sobre o Projeto" — Konoha Hardware.
  *
  * Todas as informações abaixo foram extraídas diretamente da documentação oficial do repositório:
  * - DOCUMENTACAO.md
@@ -80,8 +80,9 @@ export const LIDER_GERAL_PROJETO: LiderGeralInfo = {
   nome: 'Guilherme Zamberse',
   iniciais: 'GZ',
   cargo: 'Líder Geral do Projeto',
+  foto: '/img/equipe/guilherme-zamberse.jpg',
   descricao:
-    'Responsável pela coordenação geral do Hardware Quest, promovendo o alinhamento estratégico entre as frentes de Desenvolvimento, Documentação e GitHub e acompanhando a evolução integrada das entregas do projeto.',
+    'Responsável pela coordenação geral do Konoha Hardware, promovendo o alinhamento estratégico entre as frentes de Desenvolvimento, Documentação e GitHub e acompanhando a evolução integrada das entregas do projeto.',
   responsabilidades: [
     'Coordenação geral e visão estratégica da plataforma',
     'Integração e alinhamento entre Desenvolvimento, Documentação e GitHub',
@@ -167,7 +168,7 @@ export const MODULOS_IMPLEMENTADOS: readonly ModuloFuncionalidade[] = [
     destinoHash: 'aprendizado',
     rotuloAcao: 'Acessar Aprendizado',
     descricao:
-      'Ambiente educacional unificado que reúne o guia visual Desmonte e Aprenda, o Quiz Ninja de Arquitetura da Computação (12 fases) e o mini-game Hardware Quest: Operação Gabinete.',
+      'Ambiente educacional unificado que reúne o guia visual Desmonte e Aprenda, o Quiz Ninja de Arquitetura da Computação (12 fases) e o mini-game Konoha Hardware: Operação Gabinete.',
     destaques: [
       'Desmonte e Aprenda: 12 peças, comparativos e fluxo de dados',
       'Quiz Ninja: 12 módulos no mapa com 20 questões ativas cada',
@@ -236,6 +237,7 @@ export const INTEGRANTES_PROJETO: readonly IntegranteEquipe[] = [
     frente: 'desenvolvimento',
     frenteRotulo: 'Time de Desenvolvimento',
     lider: true,
+    foto: '/img/equipe/leonardo-fioramonte.jpg',
     descricao:
       'Liderança técnica e organização do desenvolvimento da plataforma, acompanhando a implementação das funcionalidades, a arquitetura Next.js/TypeScript e a evolução contínua do projeto.',
     responsabilidades: [
@@ -287,6 +289,7 @@ export const INTEGRANTES_PROJETO: readonly IntegranteEquipe[] = [
     cargo: 'Dev Front-End · Telas Iniciais & Identidade Visual',
     frente: 'desenvolvimento',
     frenteRotulo: 'Time de Desenvolvimento',
+    foto: '/img/equipe/breno-martinho.jpg',
     descricao:
       'Construção do Design System em Tailwind CSS, tipografia Unbounded/Manrope, telas iniciais, navegação principal, vitrines de PCs Prontos e acessibilidade visual.',
     responsabilidades: [
@@ -333,6 +336,7 @@ export const INTEGRANTES_PROJETO: readonly IntegranteEquipe[] = [
     cargo: 'Dev de Lógica & Compatibilidade',
     frente: 'desenvolvimento',
     frenteRotulo: 'Time de Desenvolvimento',
+    foto: '/img/equipe/edwin-bono.jpg',
     descricao:
       'Construção do motor de compatibilidade de hardware, validação física de soquetes, suporte híbrido DDR4/DDR5, verificação térmica (TDP) e calibração de desempenho/FPS.',
     responsabilidades: [
@@ -348,6 +352,7 @@ export const INTEGRANTES_PROJETO: readonly IntegranteEquipe[] = [
     cargo: 'QA (Testes), Integração & 3D',
     frente: 'desenvolvimento',
     frenteRotulo: 'Time de Desenvolvimento',
+    foto: '/img/equipe/gabriel-rocha.jpg',
     descricao:
       'Criação e manutenção da suíte de testes ponta a ponta com Playwright, integração das cenas 3D em Three.js e controle contínuo da qualidade da plataforma.',
     responsabilidades: [
@@ -545,7 +550,7 @@ export const FRENTES_ORGANIZACAO: readonly FrenteProjetoInfo[] = [
     liderNome: 'Nathan Crivelaro Prestes',
     liderCargo: 'Líder da Documentação',
     descricao:
-      'Responsável por organizar o planejamento, os cenários de uso, os requisitos funcionais, as pesquisas de referência e os documentos técnicos que orientam a evolução e a apresentação do Hardware Quest.',
+      'Responsável por organizar o planejamento, os cenários de uso, os requisitos funcionais, as pesquisas de referência e os documentos técnicos que orientam a evolução e a apresentação do Konoha Hardware.',
     pontos: [
       'Definição de cenários, finalidades de uso e roteiro de demonstração',
       'Registro de regras de negócio, compatibilidade e fontes consultadas',

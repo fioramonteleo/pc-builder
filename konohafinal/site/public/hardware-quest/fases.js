@@ -459,7 +459,7 @@
     { id: 'guardiao_gpu', nome: 'Guardião da GPU', desc: 'Conclua a Fase 4.', icone: '🛡️', xp: 25, coins: 15 },
     { id: 'armazenamento', nome: 'Especialista em Armazenamento', desc: 'Conclua a Fase 5.', icone: '💾', xp: 25, coins: 15 },
     { id: 'mestre_oficina', nome: 'Mestre da Oficina', desc: 'Conclua uma fase sem erros, sem dicas e dentro do tempo-alvo.', icone: '🏆', xp: 50, coins: 25 },
-    { id: 'mestre_konoha', nome: 'MESTRE DA KONOHA HARDWARE', desc: 'Conclua as cinco fases de Hardware Quest.', icone: '🍥', xp: 200, coins: 100, especial: true },
+    { id: 'mestre_konoha', nome: 'MESTRE DA KONOHA HARDWARE', desc: 'Conclua as cinco fases de Konoha Hardware.', icone: '🍥', xp: 200, coins: 100, especial: true },
   ];
 
   window.HQ_DADOS = { HOTSPOTS, FERRAMENTAS, ORDEM_FERRAMENTAS, FASES, CONQUISTAS };

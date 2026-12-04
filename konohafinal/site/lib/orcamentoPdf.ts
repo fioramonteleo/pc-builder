@@ -194,7 +194,7 @@ export function gerarPdfOrcamentoBytes(
 
   texto(42, 804, 'KONOHA', 22, true, [1, 1, 1]);
   texto(146, 804, '.HW', 22, true, [1.0, 0.416, 0.075]);
-  texto(42, 783, 'Hardware Quest - Simulador e Orcamento de Montagem de PC', 9.5, false, [0.82, 0.84, 0.87]);
+  texto(42, 783, 'Konoha Hardware - Simulador e Orcamento de Montagem de PC', 9.5, false, [0.82, 0.84, 0.87]);
 
   texto(405, 807, `DATA: ${dataFmt} as ${horaFmt}`, 9, true, [1, 1, 1]);
   texto(405, 791, 'Cotacao salva para referencia', 8.5, false, [0.75, 0.77, 0.8]);
@@ -298,7 +298,7 @@ export function gerarPdfOrcamentoBytes(
   retangulo(42, 66, 511, 50, [0.067, 0.067, 0.067]);
   retangulo(42, 66, 6, 50, [1.0, 0.416, 0.075]);
   texto(58, 95, 'VALOR TOTAL ESTIMADO A VISTA', 9, true, [0.78, 0.8, 0.84]);
-  texto(58, 78, 'Orcamento gerado na plataforma Konoha.hw (Hardware Quest)', 8, false, [0.6, 0.63, 0.67]);
+  texto(58, 78, 'Orcamento gerado na plataforma Konoha.hw (Konoha Hardware)', 8, false, [0.6, 0.63, 0.67]);
   texto(385, 84, formatarMoeda(total), 18, true, [1.0, 0.416, 0.075]);
 
   texto(

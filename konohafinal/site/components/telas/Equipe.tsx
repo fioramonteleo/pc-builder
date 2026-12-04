@@ -179,7 +179,7 @@ export default function Equipe() {
     <div className="gutter tela">
       <div className="mx-auto max-w-[1320px] space-y-20">
         {/* ================================================================ */}
-        {/* A) SOBRE O HARDWARE QUEST                                        */}
+        {/* A) SOBRE O KONOHA HARDWARE                                       */}
         {/* ================================================================ */}
         <section aria-labelledby="titulo-sobre-projeto">
           <div className="relative overflow-hidden rounded-[24px] border-[1.5px] border-[#111] bg-white p-6 shadow-[6px_6px_0_var(--violet)] sm:p-9">
@@ -197,30 +197,51 @@ export default function Equipe() {
                   <span aria-hidden>↗</span>
                 </a>
                 <span className="mono rounded-full border border-[rgba(255,106,19,0.4)] bg-[rgba(255,106,19,0.1)] px-2.5 py-0.5 text-[0.68rem] font-bold uppercase tracking-wider text-[var(--lilac)]">
-                  Vila da Folha · Hardware Quest
+                  Vila da Folha · Konoha Hardware
                 </span>
               </div>
 
               <h1 id="titulo-sobre-projeto" className="titulo-tela mt-3">
-                <span className="text-gradient">Hardware Quest</span> - Simulador Interativo
+                <span className="text-gradient">Konoha Hardware</span> - Simulador Interativo
               </h1>
 
               {/* Descrição à esquerda + Card destacado "Sobre a UniLins" à direita */}
               <div className="mt-4 grid items-center gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(280px,0.85fr)]">
-                <p className="text-[1rem] leading-relaxed text-[var(--fg2)] sm:text-[1.05rem]">
-                  O <strong>Hardware Quest - Simulador Interativo (Konoha Hardware)</strong> é uma plataforma web
-                  educacional de montagem de computadores desenvolvida por{' '}
-                  <a
-                    href="https://unilins.edu.br/graduacao/engenharia-de-software/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-bold text-[var(--lilac)] underline decoration-[rgba(177,58,10,0.45)] underline-offset-4 transition-colors hover:text-[#ff6a13] hover:decoration-[#ff6a13]"
-                  >
-                    Estudantes de Engenharia de Software da UniLins ↗
-                  </a>
-                  . Ele unifica o estudo visual de <strong>Arquitetura da Computação</strong> com uma ferramenta prática
-                  que orienta a escolha de peças reais e valida automaticamente a compatibilidade do conjunto.
-                </p>
+                <div className="space-y-3">
+                  <p className="text-[1rem] leading-relaxed text-[var(--fg2)] sm:text-[1.05rem]">
+                    O <strong>Konoha Hardware - Simulador Interativo</strong> é uma plataforma web
+                    educacional de montagem de computadores desenvolvida por{' '}
+                    <a
+                      href="https://unilins.edu.br/graduacao/engenharia-de-software/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-bold text-[var(--lilac)] underline decoration-[rgba(177,58,10,0.45)] underline-offset-4 transition-colors hover:text-[#ff6a13] hover:decoration-[#ff6a13]"
+                    >
+                      Estudantes de Engenharia de Software da UniLins ↗
+                    </a>
+                    , sob orientação da professora <strong>Gil Fortunato</strong>, durante a disciplina de{' '}
+                    <strong>Organização de Computadores</strong>. Ele unifica o estudo visual de{' '}
+                    <strong>Arquitetura da Computação</strong> com uma ferramenta prática que orienta a escolha de peças
+                    reais e valida automaticamente a compatibilidade do conjunto.
+                  </p>
+
+                  {/* Destaque de Orientação Acadêmica */}
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-2xl border border-[rgba(255,106,19,0.28)] bg-[rgba(255,106,19,0.06)] px-4 py-3 text-[0.86rem] text-[var(--fg2)]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="mono text-[0.68rem] font-bold uppercase tracking-wider text-[var(--lilac)]">
+                        Professora orientadora:
+                      </span>
+                      <strong className="text-[var(--fg)]">Gil Fortunato</strong>
+                    </span>
+                    <span className="hidden text-[var(--muted)] sm:inline" aria-hidden>·</span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="mono text-[0.68rem] font-bold uppercase tracking-wider text-[var(--lilac)]">
+                        Disciplina:
+                      </span>
+                      <strong className="text-[var(--fg)]">Organização de Computadores</strong>
+                    </span>
+                  </div>
+                </div>
 
                 <a
                   href="https://unilins.edu.br/historia/"
@@ -278,7 +299,7 @@ export default function Equipe() {
               </h2>
               <p className="mt-2 text-[0.88rem] leading-relaxed text-[var(--fg2)]">
                 Quem está começando no universo de hardware costuma enfrentar dúvidas sobre soquetes de CPU, gerações
-                de memória DDR4 e DDR5, potência real da fonte e espaço físico no gabinete. O Hardware Quest traduz
+                de memória DDR4 e DDR5, potência real da fonte e espaço físico no gabinete. O Konoha Hardware traduz
                 essas regras técnicas em feedback imediato e transparente.
               </p>
             </article>
@@ -416,7 +437,7 @@ export default function Equipe() {
         {/* ================================================================ */}
         <section aria-labelledby="titulo-lideranca-geral">
           <div className="text-center">
-            <span className="eyebrow">Coordenação Geral · Hardware Quest</span>
+            <span className="eyebrow">Coordenação Geral · Konoha Hardware</span>
             <h2 id="titulo-lideranca-geral" className="titulo-tela mt-1 text-[clamp(1.45rem,3vw,2.1rem)]">
               Liderança Geral do Projeto
             </h2>
@@ -491,7 +512,7 @@ export default function Equipe() {
             <span className="eyebrow">Equipes &amp; Frentes de Atuação · {INTEGRANTES_PROJETO.length} Integrantes</span>
             <h2 className="titulo-tela mt-1 text-[clamp(1.45rem,3vw,2.1rem)]">Equipes do Projeto</h2>
             <p className="subtitulo-tela">
-              O trabalho do Hardware Quest é conduzido por três equipes complementares — Desenvolvimento, Documentação
+              O trabalho do Konoha Hardware é conduzido por três equipes complementares — Desenvolvimento, Documentação
               e GitHub — cada uma com sua liderança técnica e todos os integrantes reconhecidos lado a lado.
             </p>
           </div>

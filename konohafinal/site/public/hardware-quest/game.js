@@ -2123,7 +2123,7 @@
     const nConq = Object.keys(save.conquistas).length;
     mostrarOverlay(`<div class="menu">
       <div class="eyebrow">KONOHA HARDWARE · SIMULADOR DE MANUTENÇÃO</div>
-      <div class="logo-hq" style="margin-top:.4em">HARDWARE QUEST</div>
+      <div class="logo-hq" style="margin-top:.4em">KONOHA HARDWARE</div>
       <div class="logo-sub">Operação Gabinete</div>
       <p class="lema">“Seu conhecimento é a ferramenta. Seu diagnóstico é a solução.”</p>
       <div class="menu-lista">
@@ -2441,7 +2441,7 @@
     gravar();
     J.ultimoResultado = { f, st: { ...st }, bon, xp, coins, xpConq, coinsConq, xpTotal, coinsTotal, pontos, primeira, novas, tempAntes: J.m.tempPico, tempDepois: Math.round(J.m.temp) };
     enviarAoSite('fase-concluida', {
-      runId: st.runId, fase: f.n, titulo: `Hardware Quest · Fase ${f.n}: ${f.nome}`, xp: xpTotal, kcoins: coinsTotal,
+      runId: st.runId, fase: f.n, titulo: `Konoha Hardware · Fase ${f.n}: ${f.nome}`, xp: xpTotal, kcoins: coinsTotal,
       etapas: f.etapas.length, erros: st.erros, dicas: st.dicas, tempo: Math.round(st.t), pontos,
       conquistas: novas.map((c) => ({ id: c.id, nome: c.nome })), campanhaCompleta: todasConcluidas(),
     });
@@ -2502,7 +2502,7 @@
     const conq = CONQUISTAS.filter((c) => save.conquistas[c.id]).map((c) => `<span class="badge-conq">${c.icone} ${esc(c.nome)}</span>`).join('') || '<span style="color:#64748b">Nenhuma ainda</span>';
     const mestre = save.conquistas.mestre_konoha;
     mostrarOverlay(`<div class="janela larga painel" style="${mestre ? 'border:1px solid var(--orange)' : ''}">
-      <div class="eyebrow">RELATÓRIO FINAL · HARDWARE QUEST</div>
+      <div class="eyebrow">RELATÓRIO FINAL · KONOHA HARDWARE</div>
       <h2>${mestre ? '🍥 CONQUISTA: <em>MESTRE DA KONOHA HARDWARE</em>' : 'Campanha em andamento'}</h2>
       <p>${mestre ? 'As cinco ordens de serviço foram concluídas. Energia, memória, refrigeração, GPU e armazenamento: você diagnosticou e consertou cada falha como um técnico de verdade.' : 'Conclua as cinco fases para receber o título máximo.'}</p>
       <div class="recompensas">

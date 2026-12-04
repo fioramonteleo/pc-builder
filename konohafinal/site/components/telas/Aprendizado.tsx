@@ -221,6 +221,43 @@ export default function Aprendizado() {
                   <p className="subtitulo-tela mt-3">
                     Reunimos as seis modalidades educacionais da <strong>Konoha Hardware</strong> em um único ambiente. Alterne livremente entre a desmontagem 3D, o Quiz de Arquitetura, os mini-games práticos e a Batalha de Computadores sem perder seu progresso.
                   </p>
+
+                  {/* Material de Apoio — Download da Apostila Oficial */}
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[rgba(17,17,17,0.14)] bg-white/95 px-4 py-3 shadow-xs">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span
+                        className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[rgba(255,106,19,0.35)] bg-[rgba(255,106,19,0.1)] text-[var(--lilac)]"
+                        aria-hidden
+                      >
+                        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                          <polyline points="14 2 14 8 20 8" />
+                          <path d="M12 18v-6" />
+                          <path d="m9 15 3 3 3-3" />
+                        </svg>
+                      </span>
+                      <div className="min-w-0">
+                        <span className="mono block text-[0.66rem] font-bold uppercase tracking-wider text-[var(--lilac)]">
+                          Material de Estudo (PDF)
+                        </span>
+                        <p className="text-[0.86rem] font-bold leading-snug text-[var(--fg)]">
+                          Apostila T103 — Arquitetura e Organização de Computadores
+                        </p>
+                      </div>
+                    </div>
+                    <a
+                      href="/materiais/Apostila%20T103%20-%20Arquitetura%20e%20Organizacao%20de%20Computadores.pdf"
+                      download="Apostila T103 - Arquitetura e Organizacao de Computadores.pdf"
+                      className="btn btn-primario btn-pequeno inline-flex shrink-0 items-center gap-2"
+                    >
+                      <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                      </svg>
+                      <span>Baixar Apostila</span>
+                    </a>
+                  </div>
                 </div>
 
                 {/* Painel Resumo Ninja do Estudante */}
