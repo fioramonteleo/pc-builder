@@ -33,6 +33,9 @@ export default function EnviarResumo({
   useEffect(() => {
     if (usuario?.email && !usuario.demo) {
       setEmailManual(usuario.email);
+      setConta(usuario.email);
+    } else {
+      setConta(null);
     }
   }, [usuario]);
 
@@ -154,9 +157,14 @@ export default function EnviarResumo({
 
         {contaGoogleReal && conta && usuario?.email === conta ? (
           <div className="mt-4 space-y-3">
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/80 px-3.5 py-2.5 text-xs text-emerald-950">
+              <span className="mono block text-[0.66rem] font-bold uppercase tracking-wider text-emerald-800">
+                Conta Google detectada automaticamente
+              </span>
+              <strong className="mt-0.5 block text-sm [overflow-wrap:anywhere]">{conta}</strong>
+            </div>
             <p className="text-sm leading-relaxed text-[var(--fg2)]">
-              O Gmail enviará a lista das peças, desempenho e o <strong>PDF em anexo</strong> para{' '}
-              <strong className="[overflow-wrap:anywhere]">{conta}</strong>.
+              Enviaremos a lista das peças, desempenho e o <strong>PDF do orçamento</strong> diretamente para a sua conta conectada acima.
             </p>
             {erro && (
               <p role="alert" className="text-sm text-red-700">
@@ -170,24 +178,23 @@ export default function EnviarResumo({
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
-                  className="btn btn-secundario btn-pequeno"
+                  className="btn btn-primario btn-pequeno"
                   onClick={() => {
                     const nomePdf = baixarPdfEAbrirEmail(conta, selecao, finalidade, true);
                     registrarEnvio(conta, `gmail-web-${Date.now()}`);
                     setAberto(false);
-                    setConta(null);
-                    avisar(`PDF "${nomePdf}" salvo e rascunho aberto no Gmail!`, { tipo: 'sucesso' });
+                    avisar(`PDF "${nomePdf}" salvo e Gmail aberto na conta ${conta}!`, { tipo: 'sucesso' });
                   }}
                 >
-                  Abrir no Gmail + PDF
+                  Enviar no Gmail + PDF
                 </button>
                 <button
                   type="button"
-                  className="btn btn-primario btn-pequeno"
+                  className="btn btn-secundario btn-pequeno"
                   onClick={enviarPeloGmailApi}
                   disabled={enviando}
                 >
-                  {enviando ? 'Enviando…' : 'Autorizar e enviar'}
+                  {enviando ? 'Enviando…' : 'Envio direto (API)'}
                 </button>
               </div>
             </div>

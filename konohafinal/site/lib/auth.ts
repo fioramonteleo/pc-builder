@@ -41,6 +41,7 @@ type GoogleOAuth = {
         client_id: string;
         scope: string;
         include_granted_scopes?: boolean;
+        hint?: string;
         login_hint?: string;
         callback: (r: {
           access_token?: string;
@@ -50,7 +51,7 @@ type GoogleOAuth = {
           error_description?: string;
         }) => void;
         error_callback?: (e: { type?: string }) => void;
-      }) => { requestAccessToken: (o?: { prompt?: string }) => void };
+      }) => { requestAccessToken: (o?: { prompt?: string; hint?: string }) => void };
       revoke: (token: string, done: () => void) => void;
     };
   };

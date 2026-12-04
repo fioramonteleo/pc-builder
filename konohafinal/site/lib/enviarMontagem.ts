@@ -22,8 +22,8 @@ async function solicitarPermissaoDeEnvio(email: string) {
     const cliente = oauth.initTokenClient({
       client_id: clientId,
       scope: `openid email ${ESCOPO_ENVIO}`,
-      include_granted_scopes: false,
-      login_hint: email,
+      include_granted_scopes: true,
+      hint: email,
       callback: (resposta) => {
         if (resposta.error || !resposta.access_token) {
           reject(new Error('O Google não autorizou o envio pelo Gmail.'));
@@ -33,7 +33,8 @@ async function solicitarPermissaoDeEnvio(email: string) {
       },
       error_callback: () => reject(new Error('A janela de autorização do Gmail foi fechada ou bloqueada.')),
     });
-    cliente.requestAccessToken();
+    // `hint` + `prompt: ''` usa diretamente a conta Google já conectada sem pedir para selecionar e-mail novamente
+    cliente.requestAccessToken({ prompt: '', hint: email });
   });
 }
 
@@ -142,7 +143,7 @@ export function baixarPdfEAbrirEmail(
 
   const dest = emailDestino.trim();
   if (usarGmailWeb) {
-    const url = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(dest)}&su=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+    const url = `https://mail.google.com/mail/?authuser=${encodeURIComponent(dest)}&view=cm&fs=1&to=${encodeURIComponent(dest)}&su=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   } else {
     window.location.href = `mailto:${encodeURIComponent(dest)}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
