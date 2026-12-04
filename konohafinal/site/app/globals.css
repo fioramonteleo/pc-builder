@@ -10,13 +10,13 @@
   --plum: #ece8e3;
   --violet: #ff6a13; /* laranja principal (botões, barras) */
   --neon: #ff6a13; /* laranja de bordas e ícones */
-  --lilac: #b13a0a; /* laranja escuro: único laranja permitido em texto pequeno (≥ 5:1) */
+  --lilac: #9a2f05; /* laranja escuro de alto contraste: texto pequeno (≥ 7:1 WCAG AAA) */
   --magenta: #ff6a13; /* linhas de energia */
   --cyan: #111111; /* linhas de dados, lado B dos comparativos */
   --fg: #111111; /* tinta */
-  --fg2: #3b3632; /* texto corrido */
-  --muted: #736b64;
-  --line: rgba(17, 17, 17, 0.12);
+  --fg2: #26221f; /* texto corrido escurecido (≥ 14:1) */
+  --muted: #524b45; /* texto secundário de alto contraste (≥ 7:1 WCAG AAA) */
+  --line: rgba(17, 17, 17, 0.18);
   --font-display: 'Unbounded Variable';
   --font-body: 'Manrope Variable';
   --font-mono: 'JetBrains Mono Variable';
@@ -104,7 +104,7 @@ h3 {
   color: var(--lilac);
 }
 .text-gradient {
-  background: linear-gradient(100deg, #e8590c 0%, #d9480f 100%); /* ≥ 3:1, só em títulos grandes */
+  background: linear-gradient(100deg, #c94408 0%, #9a2f05 100%); /* alto contraste em títulos */
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

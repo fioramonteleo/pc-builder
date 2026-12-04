@@ -8,6 +8,8 @@ import Footer from '@/components/Footer';
 import HelpDock from '@/components/HelpDock';
 import Avisos from '@/components/ui/Avisos';
 import Confirmacao from '@/components/ui/Confirmacao';
+import AvisoCookies from '@/components/AvisoCookies';
+import LegalModal from '@/components/LegalModal';
 import Inicio from '@/components/telas/Inicio';
 import Montar from '@/components/telas/Montar';
 import Equipe from '@/components/telas/Equipe';
@@ -70,6 +72,8 @@ export default function Page() {
       <HelpDock />
       <Avisos />
       <Confirmacao />
+      <AvisoCookies />
+      <LegalModal />
     </MotionConfig>
   );
 }

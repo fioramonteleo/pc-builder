@@ -11,6 +11,7 @@ import {
   useUsuario,
 } from '@/lib/auth';
 import Modal from './ui/Modal';
+import { abrirLegal } from './LegalModal';
 import MenuConta from './perfil/MenuConta';
 
 function IconeGoogle() {
@@ -112,6 +113,27 @@ export default function LoginGoogle() {
               <IconeGoogle />
               <span>{carregando ? 'Conectando com o Google…' : 'Continuar com Google'}</span>
             </button>
+
+            <p className="text-center text-[0.76rem] leading-relaxed text-[var(--muted)]">
+              Em conformidade com a <strong>LGPD</strong>, coletamos apenas nome, e-mail e identificador Google. Ao continuar,
+              você concorda com nossa{' '}
+              <button
+                type="button"
+                onClick={() => abrirLegal('privacidade')}
+                className="font-semibold text-[var(--lilac)] underline underline-offset-2"
+              >
+                Política de Privacidade
+              </button>{' '}
+              e{' '}
+              <button
+                type="button"
+                onClick={() => abrirLegal('termos')}
+                className="font-semibold text-[var(--lilac)] underline underline-offset-2"
+              >
+                Termos de Serviço
+              </button>
+              .
+            </p>
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-3">
               <button

@@ -375,7 +375,7 @@ function NuvemBatalhaCartoon({ modoLeve }: { modoLeve: boolean }) {
   return (
     <div className="relative flex h-[230px] w-[270px] items-center justify-center sm:h-[260px] sm:w-[330px]" aria-live="polite">
       {/* Onomatopeias animadas (estilo anime/jogos Naruto + cartoon) */}
-      <span className="batalha-pop-1 display absolute -top-2 left-2 z-30 -rotate-12 rounded-xl border-2 border-[#111] bg-[#ff6a13] px-3 py-1 text-sm font-black text-white shadow-[3px_3px_0_#111]">
+      <span className="batalha-pop-1 display absolute -top-2 left-2 z-30 -rotate-12 rounded-xl border-2 border-[#111] bg-[#ff6a13] px-3 py-1 text-sm font-black text-[#111] shadow-[3px_3px_0_#111]">
         POOF!
       </span>
       <span className="batalha-pop-2 display absolute right-0 top-3 z-30 rotate-12 rounded-xl border-2 border-[#111] bg-[#fbbf24] px-3 py-1 text-sm font-black text-[#111] shadow-[3px_3px_0_#111]">
@@ -1097,7 +1097,7 @@ export default function BatalhaComputadores() {
                   type="button"
                   disabled={!temPeloMenosUmaPecaCada}
                   onClick={dispararBatalha}
-                  className="display inline-flex items-center gap-2 rounded-2xl border-2 border-[#111] bg-[#ff6a13] px-7 py-4 text-[1.05rem] font-[900] uppercase tracking-wider text-white shadow-[5px_5px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#ea580c] active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="display inline-flex items-center gap-2 rounded-2xl border-2 border-[#111] bg-[#ff6a13] px-7 py-4 text-[1.05rem] font-[900] uppercase tracking-wider text-[#111] shadow-[5px_5px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#ea580c] active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <span aria-hidden>⚔️</span>
                   <span>BATALHAR!</span>

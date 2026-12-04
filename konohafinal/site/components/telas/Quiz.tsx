@@ -1065,7 +1065,7 @@ export default function Quiz() {
         <div className="mt-6 rounded-2xl border-2 border-[var(--violet)] bg-gradient-to-r from-[rgba(162,75,255,0.08)] via-[rgba(255,106,19,0.06)] to-white p-5 md:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-[var(--violet)] text-white text-[0.75rem] font-black uppercase">
+              <span className="px-2.5 py-0.5 rounded-full bg-[var(--violet)] text-[#111] text-[0.75rem] font-black uppercase">
                 Grande Exame Ninja
               </span>
               <span className="text-[0.82rem] font-semibold text-[var(--muted)]">10 perguntas ativas · Até +500 XP</span>

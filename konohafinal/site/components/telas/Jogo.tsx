@@ -141,8 +141,8 @@ export default function Jogo() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[var(--violet)]/40 bg-[var(--violet)]/10 px-3 py-1 text-xs font-semibold text-[var(--lilac)] mb-3">
               <span>🕹️ KONOHA HARDWARE · 5 FASES</span>
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-emerald-400">Simulador Integrado</span>
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 animate-pulse" />
+              <span className="text-emerald-800 font-bold">Simulador Integrado</span>
             </div>
             <h1 className="titulo-tela text-3xl md:text-4xl font-extrabold text-[var(--fg)]">
               Konoha Hardware: <span className="text-[var(--violet)]">Operação Gabinete</span>
@@ -203,11 +203,11 @@ export default function Jogo() {
             </div>
             <div>
               <span className="text-[var(--muted)] block">K-COINS</span>
-              <strong className="text-sm text-amber-400">{(progresso.kcoins || 0).toLocaleString('pt-BR')} K</strong>
+              <strong className="text-sm text-amber-800">{(progresso.kcoins || 0).toLocaleString('pt-BR')} K</strong>
             </div>
             <div>
               <span className="text-[var(--muted)] block">CONQUISTAS</span>
-              <strong className="text-sm text-emerald-400">{totalConquistas}/8</strong>
+              <strong className="text-sm text-emerald-800">{totalConquistas}/8</strong>
             </div>
             {!usuario && (
               <button
@@ -244,34 +244,34 @@ export default function Jogo() {
             <h3 className="font-bold text-[var(--fg)] text-base flex items-center gap-2 mb-3">
               ⌨️ Controles Rápidos
             </h3>
-            <ul className="space-y-2 text-sm text-[var(--muted)]">
-              <li className="flex justify-between items-center bg-[#151722] p-2 rounded border border-[var(--line)]/50">
-                <span>Andar / Correr</span>
-                <span className="font-mono text-xs bg-violet-950/60 text-violet-300 border border-violet-800/50 px-2 py-0.5 rounded">
+            <ul className="space-y-2 text-sm text-slate-200">
+              <li className="flex justify-between items-center bg-[#151722] p-2.5 rounded-lg border border-slate-700/70">
+                <span className="font-medium text-slate-100">Andar / Correr</span>
+                <span className="font-mono text-xs bg-violet-950/90 text-violet-200 border border-violet-700/70 px-2 py-0.5 rounded">
                   A / D + Shift
                 </span>
               </li>
-              <li className="flex justify-between items-center bg-[#151722] p-2 rounded border border-[var(--line)]/50">
-                <span>Pular / Escalar Cabos</span>
-                <span className="font-mono text-xs bg-violet-950/60 text-violet-300 border border-violet-800/50 px-2 py-0.5 rounded">
+              <li className="flex justify-between items-center bg-[#151722] p-2.5 rounded-lg border border-slate-700/70">
+                <span className="font-medium text-slate-100">Pular / Escalar Cabos</span>
+                <span className="font-mono text-xs bg-violet-950/90 text-violet-200 border border-violet-700/70 px-2 py-0.5 rounded">
                   Espaço · W / S
                 </span>
               </li>
-              <li className="flex justify-between items-center bg-[#151722] p-2 rounded border border-[var(--line)]/50">
-                <span>Interagir / Segurar ação</span>
-                <span className="font-mono text-xs bg-amber-950/60 text-amber-300 border border-amber-800/50 px-2 py-0.5 rounded font-bold">
+              <li className="flex justify-between items-center bg-[#151722] p-2.5 rounded-lg border border-slate-700/70">
+                <span className="font-medium text-slate-100">Interagir / Segurar ação</span>
+                <span className="font-mono text-xs bg-amber-950/90 text-amber-200 border border-amber-700/70 px-2 py-0.5 rounded font-bold">
                   Tecla [E]
                 </span>
               </li>
-              <li className="flex justify-between items-center bg-[#151722] p-2 rounded border border-[var(--line)]/50">
-                <span>Ferramentas (Inventário)</span>
-                <span className="font-mono text-xs bg-violet-950/60 text-violet-300 border border-violet-800/50 px-2 py-0.5 rounded">
+              <li className="flex justify-between items-center bg-[#151722] p-2.5 rounded-lg border border-slate-700/70">
+                <span className="font-medium text-slate-100">Ferramentas (Inventário)</span>
+                <span className="font-mono text-xs bg-violet-950/90 text-violet-200 border border-violet-700/70 px-2 py-0.5 rounded">
                   1–6 ou Q
                 </span>
               </li>
-              <li className="flex justify-between items-center bg-[#151722] p-2 rounded border border-[var(--line)]/50">
-                <span>Dica / Raio-X / Pausa</span>
-                <span className="font-mono text-xs bg-violet-950/60 text-violet-300 border border-violet-800/50 px-2 py-0.5 rounded">
+              <li className="flex justify-between items-center bg-[#151722] p-2.5 rounded-lg border border-slate-700/70">
+                <span className="font-medium text-slate-100">Dica / Raio-X / Pausa</span>
+                <span className="font-mono text-xs bg-violet-950/90 text-violet-200 border border-violet-700/70 px-2 py-0.5 rounded">
                   H · I · Esc
                 </span>
               </li>
@@ -285,13 +285,13 @@ export default function Jogo() {
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 text-sm">
               {FASES_RESUMO.map((fase) => (
-                <div key={fase.n} className="bg-[#151722] p-3 rounded-lg border border-[var(--line)]/60">
-                  <span className="text-[0.7rem] font-mono font-bold text-teal-400 block mb-0.5">
+                <div key={fase.n} className="bg-[#151722] p-3 rounded-lg border border-slate-700/70">
+                  <span className="text-[0.7rem] font-mono font-bold text-teal-300 block mb-0.5">
                     PASSO {fase.n} DE 5
                   </span>
                   <h4 className="font-semibold text-white">{fase.nome}</h4>
-                  <p className="text-xs text-amber-300/90 mt-1">{fase.problema}</p>
-                  <p className="text-xs text-[var(--muted)] mt-1">{fase.foco}</p>
+                  <p className="text-xs text-amber-200 mt-1">{fase.problema}</p>
+                  <p className="text-xs text-slate-300 mt-1">{fase.foco}</p>
                 </div>
               ))}
             </div>

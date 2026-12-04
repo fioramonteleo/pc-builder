@@ -256,7 +256,7 @@ export default function Equipe() {
                       alt="Logo da UniLins"
                       className="h-8 w-auto object-contain sm:h-9"
                     />
-                    <span className="mono inline-flex items-center gap-1 rounded-lg border border-[rgba(255,106,19,0.45)] bg-[rgba(255,106,19,0.12)] px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-wider text-[var(--lilac)] transition-colors group-hover:bg-[#ff6a13] group-hover:text-white">
+                    <span className="mono inline-flex items-center gap-1 rounded-lg border border-[rgba(255,106,19,0.45)] bg-[rgba(255,106,19,0.12)] px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-wider text-[var(--lilac)] transition-colors group-hover:bg-[#ff6a13] group-hover:text-[#111]">
                       <span>Sobre a UniLins</span>
                       <span aria-hidden>↗</span>
                     </span>

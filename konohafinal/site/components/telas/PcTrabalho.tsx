@@ -350,17 +350,17 @@ export default function PcTrabalho() {
                   <tr key={row.tarefa} className="hover:bg-[rgba(255,255,255,0.02)]">
                     <td className="py-3 pr-4 font-semibold text-[var(--fg)]">{row.tarefa}</td>
                     <td className="px-4 py-3">
-                      <span className={`inline-flex items-center gap-1.5 font-medium ${row.basico.ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`}>
+                      <span className={`inline-flex items-center gap-1.5 font-semibold ${row.basico.ok ? 'text-emerald-800' : 'text-amber-800'}`}>
                         {row.basico.ok ? '✓' : '⚠️'} {row.basico.nota}
                       </span>
                     </td>
                     <td className="px-4 py-3">
-                      <span className={`inline-flex items-center gap-1.5 font-medium ${row.intermediario.ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`}>
+                      <span className={`inline-flex items-center gap-1.5 font-semibold ${row.intermediario.ok ? 'text-emerald-800' : 'text-amber-800'}`}>
                         {row.intermediario.ok ? '✓' : '⚠️'} {row.intermediario.nota}
                       </span>
                     </td>
                     <td className="px-4 py-3">
-                      <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-600 dark:text-emerald-400">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-800">
                         ✓ {row.profissional.nota}
                       </span>
                     </td>
