@@ -5,7 +5,6 @@ const PREFERENCIAS = {
   som: { chave: 'konoha_quiz_som_ativo', padrao: true },
   reduzirAnimacoes: { chave: 'konoha_reduzir_animacoes', padrao: false },
   avisosProgresso: { chave: 'konoha_avisos_progresso', padrao: true },
-  avatarAlt: { chave: 'konoha_avatar_alt_v1', padrao: false },
 } as const;
 
 type Preferencia = keyof typeof PREFERENCIAS;

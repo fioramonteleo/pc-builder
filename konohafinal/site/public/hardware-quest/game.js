@@ -1199,7 +1199,7 @@
     const p = player, t = J.gt, w = p.w, h = p.h;
     const pose = p.pose;
     const manto = !!J.kurama;
-    const spriteAlt = !!J.avatarAlt;
+    const spriteAlt = !!save.config.avatarAlt && Object.keys(save.conquistas || {}).length >= CONQUISTAS.length;
     let px = p.x;
     const py = p.y;
     if (p.susto > 0) px += Math.sin(t * 70) * 1.5;
@@ -1352,9 +1352,9 @@
     const compBraco = narutoRun ? 12.5 : 10;
     const braco = (o, ang) => {
       const hx = o[0] + Math.sin(ang) * compBraco * p.dir, hy = o[1] + Math.cos(ang) * compBraco;
-      ctx.strokeStyle = spriteAlt ? '#e5b997' : '#334155'; ctx.lineWidth = spriteAlt ? 3.0 : 3.6; ctx.lineCap = 'round';
+      ctx.strokeStyle = spriteAlt ? '#bd825a' : '#334155'; ctx.lineWidth = spriteAlt ? 3.0 : 3.6; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(hx, hy); ctx.stroke();
-      ctx.fillStyle = spriteAlt ? '#e8bfa0' : '#0f172a'; ctx.beginPath(); ctx.arc(hx, hy, spriteAlt ? 2.0 : 2.2, 0, TAU); ctx.fill();
+      ctx.fillStyle = spriteAlt ? '#c68b63' : '#0f172a'; ctx.beginPath(); ctx.arc(hx, hy, spriteAlt ? 2.0 : 2.2, 0, TAU); ctx.fill();
       return [hx, hy];
     };
     braco(ombroT, aT);
@@ -1434,8 +1434,8 @@
     // cabeça: rosto + cabelo (spriteAlt) ou capacete técnico
     const piscando = p.piscar < 0.12;
     if (spriteAlt) {
-      // Rosto
-      ctx.fillStyle = '#e8bfa0';
+      // Rosto (tom pardo quente)
+      ctx.fillStyle = '#c68b63';
       ctx.beginPath();
       ctx.ellipse(cx, py + 6.5, 6.2, 6.4, 0, 0, TAU);
       ctx.fill();
@@ -1459,7 +1459,7 @@
       }
       ctx.shadowBlur = 0;
       // Sorriso sutil
-      ctx.strokeStyle = '#9f5246';
+      ctx.strokeStyle = '#7c3f34';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(cx + p.dir * 1.1, py + 8.6, 2.1, 0.15 * Math.PI, 0.85 * Math.PI);
@@ -2267,10 +2267,12 @@
     J.tela = 'config';
     const sl = (id, nome) => `<label>${nome}<input type="range" min="0" max="100" value="${Math.round(c[id] * 100)}" data-cfg="${id}"><output id="out_${id}">${Math.round(c[id] * 100)}%</output></label>`;
     const ck = (id, nome) => `<label class="chk">${nome}<input type="checkbox" data-cfg="${id}" ${c[id] ? 'checked' : ''}></label>`;
+    const desb = Object.keys(save.conquistas || {}).length >= CONQUISTAS.length;
     mostrarOverlay(`<div class="janela painel"><div class="eyebrow">CONFIGURAÇÕES</div><h2>Áudio, vídeo e assistência</h2>
       <div class="cfg">${sl('master', 'Volume geral')}${sl('musica', 'Música')}${sl('sfx', 'Efeitos sonoros')}
       ${ck('rgb', 'Iluminação RGB do gabinete')}${ck('particulas', 'Fluxo de ar e partículas')}${ck('guias', 'Guias de plataformas e cabos escaláveis')}
-      ${ck('assistencia', 'Assistência: destacar sempre o componente-alvo (sem bônus extra)')}</div>
+      ${ck('assistencia', 'Assistência: destacar sempre o componente-alvo (sem bônus extra)')}
+      ${desb ? ck('avatarAlt', 'Personagem secreto: Prof.ª Gil (8/8 Conquistas)') : ''}</div>
       <div class="acoes"><button class="btn prim" data-acao="voltar" data-prim>← Voltar</button>
       ${voltaPausa ? '' : '<button class="btn" data-acao="resetar" style="margin-left:auto;border-color:rgba(239,68,68,.5);color:#fca5a5">Apagar progresso</button>'}</div></div>`);
   }
@@ -2614,7 +2616,6 @@
     if (d.tipo === 'perfil') {
       A.silenciadoPeloSite = d.som === false;
       A.aplicarVolumes();
-      J.avatarAlt = Boolean(d.avatarAlt);
       J.perfilSite = { nome: d.nome, nivel: d.nivel, patente: d.patente, xp: d.xp, kcoins: d.kcoins };
       if (J.tela === 'menu') telaMenu();
     }
