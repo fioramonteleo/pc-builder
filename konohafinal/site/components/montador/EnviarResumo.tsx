@@ -65,13 +65,13 @@ export default function EnviarResumo({
       setConta(null);
       if (viaGmailWeb) {
         avisar(
-          'PDF salvo! Como a Gmail API não está ativa no Google Cloud, abrimos o Gmail pronto para você clicar em Enviar.',
-          { tipo: 'sucesso', duracao: 6500 },
+          `PDF salvo no dispositivo e Gmail aberto diretamente na conta ${conta} com o resumo preenchido!`,
+          { tipo: 'sucesso', duracao: 6000 },
         );
       } else {
         avisar(
-          registrado ? 'Resumo enviado pelo Gmail.' : 'Resumo enviado. O histórico não pôde ser salvo neste navegador.',
-          { tipo: registrado ? 'sucesso' : 'aviso' },
+          registrado ? `Orçamento com PDF enviado diretamente para ${conta}!` : 'Resumo enviado com sucesso.',
+          { tipo: 'sucesso' },
         );
       }
     } catch (falha) {

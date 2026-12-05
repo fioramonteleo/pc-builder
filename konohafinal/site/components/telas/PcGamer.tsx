@@ -191,7 +191,7 @@ function CardGamer({ pc, aoAbrir, aoSelecionar3D }: { pc: PcPronto; aoAbrir: () 
                     <span className="font-bold text-[var(--violet)]">{fps ? `${fps} FPS` : j.fps1080p.qualidade}</span>
                   </div>
                   {fps > 0 && (
-                    <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[rgba(17,17,17,0.1)] dark:bg-[rgba(255,255,255,0.1)]">
+                    <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[rgba(17,17,17,0.14)]">
                       <div
                         className="h-full rounded-full bg-[var(--violet)]"
                         style={{ width: `${pct}%` }}

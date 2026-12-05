@@ -309,25 +309,25 @@ export default function PcTrabalho() {
           </div>
 
           <div className="mt-6 grid gap-6 md:grid-cols-3">
-            <div className="rounded-2xl border border-[var(--line)] bg-white p-5 dark:bg-[#121417]">
+            <div className="rounded-2xl border border-[var(--line)] bg-white p-5 shadow-xs">
               <span className="text-[0.78rem] font-bold text-[var(--muted)] uppercase tracking-wider">Perfil Básico</span>
-              <h3 className="mt-1 font-bold text-[1.05rem]">Uso Corporativo e 2D Leve</h3>
+              <h3 className="mt-1 font-bold text-[1.05rem] text-[var(--fg)]">Uso Corporativo e 2D Leve</h3>
               <p className="mt-2 text-[0.84rem] leading-relaxed text-[var(--fg2)]">
                 Vídeo integrado (Radeon Vega 7) divide a memória RAM do sistema. É perfeito para planilhas, sistemas web e plantas baixas 2D leves no AutoCAD, mas <strong>não possui VRAM dedicada</strong> para órbitas 3D fluidas.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[var(--line)] bg-white p-5 dark:bg-[#121417]">
+            <div className="rounded-2xl border border-[var(--line)] bg-white p-5 shadow-xs">
               <span className="text-[0.78rem] font-bold text-[var(--muted)] uppercase tracking-wider">Perfil Intermediário</span>
-              <h3 className="mt-1 font-bold text-[1.05rem]">Multitarefa & Programação</h3>
+              <h3 className="mt-1 font-bold text-[1.05rem] text-[var(--fg)]">Multitarefa & Programação</h3>
               <p className="mt-2 text-[0.84rem] leading-relaxed text-[var(--fg2)]">
                 Equipado com <strong>32GB DDR5</strong> e processador Zen 4 com alto clock single-core. Roda Docker, dezenas de abas e compilações velozes. Atende perfeitamente 2 monitores simultâneos.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[var(--violet)] bg-white p-5 shadow-sm dark:bg-[#121417]">
-              <span className="text-[0.78rem] font-bold text-[var(--violet)] uppercase tracking-wider">Perfil Profissional</span>
-              <h3 className="mt-1 font-bold text-[1.05rem]">AutoCAD 2D/3D & Engenharia</h3>
+            <div className="rounded-2xl border-2 border-[var(--violet)] bg-white p-5 shadow-sm">
+              <span className="text-[0.78rem] font-bold text-[var(--lilac)] uppercase tracking-wider">Perfil Profissional</span>
+              <h3 className="mt-1 font-bold text-[1.05rem] text-[var(--fg)]">AutoCAD 2D/3D & Engenharia</h3>
               <p className="mt-2 text-[0.84rem] leading-relaxed text-[var(--fg2)]">
                 Com <strong>GeForce RTX dedicada (8GB GDDR6)</strong> e 32GB de RAM, acelera o motor DirectX do AutoCAD, Revit e SolidWorks. Permite trabalhar com modelos 3D complexos, malhas e sombreado em tempo real.
               </p>
