@@ -49,6 +49,7 @@ export default function Jogo() {
 
   const usuario = useUsuario();
   const som = usePreferencia('som');
+  const avatarAlt = usePreferencia('avatarAlt');
   const progresso = useProgressoQuiz(usuario?.email);
   const infoNivel = calcularNivelEProgressoXP(progresso.totalXp);
   const totalConquistas = Object.keys(progresso.conquistasJogo || {}).length;
@@ -66,10 +67,11 @@ export default function Jogo() {
         xp: progresso.totalXp,
         kcoins: progresso.kcoins || 0,
         som,
+        avatarAlt: avatarAlt && totalConquistas >= 8,
       },
       window.location.origin
     );
-  }, [usuario?.nome, progresso.nome, progresso.totalXp, progresso.kcoins, infoNivel.nivel, infoNivel.dadosPatente.nome, som]);
+  }, [usuario?.nome, progresso.nome, progresso.totalXp, progresso.kcoins, infoNivel.nivel, infoNivel.dadosPatente.nome, som, avatarAlt, totalConquistas]);
 
   // Sincroniza perfil sempre que XP/K-Coins ou login mudarem
   useEffect(() => {

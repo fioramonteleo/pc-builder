@@ -75,7 +75,7 @@ export default function AbasConta({ usuario }: { usuario: UsuarioGoogle }) {
         >
           {id === 'dados' && <FormularioPerfil usuario={usuario} perfil={perfil} salvar={salvar} />}
           {atual === indice && id === 'conquistas' && <Conquistas email={usuario.email} />}
-          {atual === indice && id === 'configuracoes' && <Configuracoes perfil={perfil} salvar={salvar} />}
+          {atual === indice && id === 'configuracoes' && <Configuracoes email={usuario.email} perfil={perfil} salvar={salvar} />}
           {atual === indice && id === 'historico' && <HistoricoEnvios email={usuario.email} />}
         </section>
       ))}

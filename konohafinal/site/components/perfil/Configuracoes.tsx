@@ -1,13 +1,25 @@
 'use client';
 import { useState } from 'react';
 import { sairUsuario } from '@/lib/auth';
+import { useProgressoQuiz } from '@/lib/konoha/quizProgresso';
 import type { DadosPerfil } from '@/lib/perfil';
 import { definirPreferencia, usePreferencia } from '@/lib/preferencias';
 
-export default function Configuracoes({ perfil, salvar }: { perfil: DadosPerfil; salvar: (alteracoes: Partial<DadosPerfil>) => Promise<void> | void }) {
+export default function Configuracoes({
+  email,
+  perfil,
+  salvar,
+}: {
+  email?: string;
+  perfil: DadosPerfil;
+  salvar: (alteracoes: Partial<DadosPerfil>) => Promise<void> | void;
+}) {
   const som = usePreferencia('som');
   const reduzirAnimacoes = usePreferencia('reduzirAnimacoes');
   const avisosProgresso = usePreferencia('avisosProgresso');
+  const avatarAlt = usePreferencia('avatarAlt');
+  const progresso = useProgressoQuiz(email);
+  const avatarDesbloqueado = Object.keys(progresso.conquistasJogo || {}).length >= 8;
   const [erro, setErro] = useState(false);
 
   async function aplicar(alterar: () => Promise<void> | void) {
@@ -35,6 +47,13 @@ export default function Configuracoes({ perfil, salvar }: { perfil: DadosPerfil;
         <legend className="mb-2 font-bold">Interface e experiência</legend>
         <Opcao rotulo="Áudio dos jogos" marcada={som} alterar={(valor) => aplicar(() => definirPreferencia('som', valor))} />
         <Opcao rotulo="Reduzir animações" marcada={reduzirAnimacoes} alterar={(valor) => aplicar(() => definirPreferencia('reduzirAnimacoes', valor))} />
+        {avatarDesbloqueado && (
+          <Opcao
+            rotulo="Personagem secreto do Gabinete: Prof.ª Gil (8/8)"
+            marcada={avatarAlt}
+            alterar={(valor) => aplicar(() => definirPreferencia('avatarAlt', valor))}
+          />
+        )}
       </fieldset>
       <fieldset>
         <legend className="mb-2 font-bold">Notificações</legend>

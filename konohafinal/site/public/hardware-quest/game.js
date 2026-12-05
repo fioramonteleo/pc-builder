@@ -1199,6 +1199,7 @@
     const p = player, t = J.gt, w = p.w, h = p.h;
     const pose = p.pose;
     const manto = !!J.kurama;
+    const spriteAlt = !!J.avatarAlt;
     let px = p.x;
     const py = p.y;
     if (p.susto > 0) px += Math.sin(t * 70) * 1.5;
@@ -1277,19 +1278,28 @@
       ctx.restore();
     }
 
-    // pernas (sempre alinhadas ao quadril; passadas mais ágeis na corrida Naruto)
+    // pernas / base do vestido longo
     let lA = 0, lB = 0, enc = 0;
     if (pose === 'walk' || narutoRun) { const amp = narutoRun ? 0.8 : 0.42; lA = Math.sin(p.walkFrame) * amp; lB = -lA; }
     else if (pose === 'jump') { enc = 3; lA = -0.35; lB = 0.25; }
     else if (pose === 'fall') { lA = 0.2; lB = -0.15; }
     else if (pose === 'climb') { lA = Math.sin(p.climbFrame * 2) * 0.4; lB = -lA; }
     else if (pose === 'celebrate') { enc = Math.abs(Math.sin(t * 7)) * 3; }
-    [[px + 6.5, lA], [px + 15.5, lB]].forEach(([hx, ang]) => {
-      ctx.save(); ctx.translate(hx, py + 24); ctx.rotate(ang * p.dir);
-      ctx.fillStyle = '#1e293b'; ctx.fillRect(-2.5, 0, 5, 11 - enc);
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(-3.5, 8 - enc, 7, 4);
-      ctx.restore();
-    });
+    if (!spriteAlt) {
+      [[px + 6.5, lA], [px + 15.5, lB]].forEach(([hx, ang]) => {
+        ctx.save(); ctx.translate(hx, py + 24); ctx.rotate(ang * p.dir);
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(-2.5, 0, 5, 11 - enc);
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(-3.5, 8 - enc, 7, 4);
+        ctx.restore();
+      });
+    } else {
+      // Sapatinhos discretos sob o vestido longo
+      [[px + 7.5, lA * 0.55], [px + 14.5, lB * 0.55]].forEach(([hx, ang]) => {
+        ctx.save(); ctx.translate(hx, py + 31); ctx.rotate(ang * p.dir);
+        ctx.fillStyle = '#271a18'; ctx.fillRect(-2.8, 1 - enc * 0.4, 5.6, 3.5);
+        ctx.restore();
+      });
+    }
 
     // Inclinação para frente do tronco, cabeça, cachecol e braços na corrida Naruto
     ctx.save();
@@ -1299,20 +1309,22 @@
       ctx.translate(-cx, -(py + 24));
     }
 
-    // cachecol laranja (original), estica na horizontal na corrida Naruto
+    // cachecol laranja (personagem padrão)
     const vento = Math.min(1, Math.abs(p.vx) / 3 + (p.noChao ? 0 : 0.6));
-    ctx.fillStyle = '#ff6a13';
-    ctx.beginPath();
-    ctx.moveTo(cx, py + 12);
-    if (narutoRun) {
-      const wave = Math.sin(t * 22) * 2.2;
-      ctx.quadraticCurveTo(cx + sd * 18, py + 9 + wave, cx + sd * 30, py + 11 - wave * 0.7);
-      ctx.lineTo(cx + sd * 21, py + 16);
-    } else {
-      ctx.quadraticCurveTo(cx + sd * (14 + vento * 6), py + 10 + Math.sin(t * (3 + vento * 6)) * 3, cx + sd * (18 + vento * 8), py + 18 + Math.cos(t * (3 + vento * 6)) * 2);
-      ctx.lineTo(cx + sd * 12, py + 20);
+    if (!spriteAlt) {
+      ctx.fillStyle = '#ff6a13';
+      ctx.beginPath();
+      ctx.moveTo(cx, py + 12);
+      if (narutoRun) {
+        const wave = Math.sin(t * 22) * 2.2;
+        ctx.quadraticCurveTo(cx + sd * 18, py + 9 + wave, cx + sd * 30, py + 11 - wave * 0.7);
+        ctx.lineTo(cx + sd * 21, py + 16);
+      } else {
+        ctx.quadraticCurveTo(cx + sd * (14 + vento * 6), py + 10 + Math.sin(t * (3 + vento * 6)) * 3, cx + sd * (18 + vento * 8), py + 18 + Math.cos(t * (3 + vento * 6)) * 2);
+        ctx.lineTo(cx + sd * 12, py + 20);
+      }
+      ctx.closePath(); ctx.fill();
     }
-    ctx.closePath(); ctx.fill();
 
     // braço de trás
     const ombroT = [cx - p.dir * 6, py + 15], ombroF = [cx + p.dir * 6, py + 15];
@@ -1340,18 +1352,53 @@
     const compBraco = narutoRun ? 12.5 : 10;
     const braco = (o, ang) => {
       const hx = o[0] + Math.sin(ang) * compBraco * p.dir, hy = o[1] + Math.cos(ang) * compBraco;
-      ctx.strokeStyle = '#334155'; ctx.lineWidth = 3.6; ctx.lineCap = 'round';
+      ctx.strokeStyle = spriteAlt ? '#e5b997' : '#334155'; ctx.lineWidth = spriteAlt ? 3.0 : 3.6; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(hx, hy); ctx.stroke();
-      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(hx, hy, 2.2, 0, TAU); ctx.fill();
+      ctx.fillStyle = spriteAlt ? '#e8bfa0' : '#0f172a'; ctx.beginPath(); ctx.arc(hx, hy, spriteAlt ? 2.0 : 2.2, 0, TAU); ctx.fill();
       return [hx, hy];
     };
     braco(ombroT, aT);
 
-    // jaqueta tática Konoha (com aura vermelha se estiver com Manto da Raposa)
+    // corpo: vestido longo fluido (spriteAlt) ou jaqueta tática Konoha
     if (manto) { ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 9; }
-    ctx.fillStyle = manto ? '#451a1a' : '#334155';
-    ctx.beginPath(); ctx.roundRect(px + 2, py + 12, w - 4, 15, 3); ctx.fill();
-    ctx.fillStyle = manto ? '#ef4444' : '#ff6a13'; ctx.fillRect(px + 3, py + 13, w - 6, 6);
+    if (spriteAlt) {
+      const balanco = (pose === 'walk' || narutoRun ? Math.sin(p.walkFrame) * (narutoRun ? 3.2 : 1.6) : Math.sin(t * 2.2) * 0.6) + sd * (narutoRun ? 4.5 : 0);
+      // Cabelo longo traseiro (castanho escuro/preto nos ombros)
+      ctx.fillStyle = '#1f1714';
+      ctx.beginPath();
+      ctx.roundRect(cx - 8.5, py + 1, 17, 16, 6);
+      ctx.fill();
+      // Vestido longo vermelho rubi com barra fluida
+      ctx.fillStyle = manto ? '#dc2626' : '#b91c1c';
+      ctx.beginPath();
+      ctx.moveTo(cx - 5.5, py + 12.5);
+      ctx.lineTo(cx + 5.5, py + 12.5);
+      ctx.lineTo(cx + 9.2 + balanco * 0.5, py + 34 - enc * 0.4);
+      ctx.quadraticCurveTo(cx + balanco, py + 35.5 - enc * 0.4, cx - 9.2 + balanco * 0.5, py + 34 - enc * 0.4);
+      ctx.closePath();
+      ctx.fill();
+      // Detalhe de sombra/dobra do vestido longo
+      ctx.fillStyle = manto ? '#991b1b' : '#881337';
+      ctx.beginPath();
+      ctx.moveTo(cx - 1.5, py + 18);
+      ctx.lineTo(cx + 2.5, py + 18);
+      ctx.lineTo(cx + 4.2 + balanco * 0.45, py + 34 - enc * 0.4);
+      ctx.lineTo(cx - 2.2 + balanco * 0.45, py + 34 - enc * 0.4);
+      ctx.closePath();
+      ctx.fill();
+      // Colar colorido delicado no decote
+      const contas = ['#f43f5e', '#fbbf24', '#34d399', '#f8fafc', '#f43f5e'];
+      contas.forEach((cor, idx) => {
+        ctx.fillStyle = cor;
+        ctx.beginPath();
+        ctx.arc(cx - 3.6 + idx * 1.8, py + 13.6 + (idx === 2 ? 0.9 : idx === 1 || idx === 3 ? 0.5 : 0), 0.95, 0, TAU);
+        ctx.fill();
+      });
+    } else {
+      ctx.fillStyle = manto ? '#451a1a' : '#334155';
+      ctx.beginPath(); ctx.roundRect(px + 2, py + 12, w - 4, 15, 3); ctx.fill();
+      ctx.fillStyle = manto ? '#ef4444' : '#ff6a13'; ctx.fillRect(px + 3, py + 13, w - 6, 6);
+    }
 
     // orelhas de raposa de chakra vermelho no topo da cabeça quando o Manto está ativo
     if (manto) {
@@ -1384,16 +1431,49 @@
       ctx.restore();
     }
 
-    // capacete técnico + viseira (vermelha Kyuubi quando Manto ativo)
-    ctx.fillStyle = manto ? '#2a0a0a' : '#0f172a';
-    ctx.beginPath(); ctx.roundRect(px + 2, py, w - 4, 13, 4); ctx.fill();
-    ctx.strokeStyle = manto ? '#ef4444' : '#475569'; ctx.lineWidth = 1; ctx.stroke();
+    // cabeça: rosto + cabelo (spriteAlt) ou capacete técnico
     const piscando = p.piscar < 0.12;
-    const corVisor = manto ? '#ff3b3b' : p.susto > 0 ? '#f87171' : J.celebrar > 0 ? '#4ade80' : '#2dd4bf';
-    ctx.fillStyle = corVisor; ctx.shadowColor = corVisor; ctx.shadowBlur = 8;
-    const vx = p.dir === 1 ? px + 10 : px + 4;
-    ctx.fillRect(vx, piscando ? py + 5.5 : py + 4, 8, piscando ? 1 : 4);
-    ctx.shadowBlur = 0;
+    if (spriteAlt) {
+      // Rosto
+      ctx.fillStyle = '#e8bfa0';
+      ctx.beginPath();
+      ctx.ellipse(cx, py + 6.5, 6.2, 6.4, 0, 0, TAU);
+      ctx.fill();
+      // Franja e laterais do cabelo escuro emoldurando o rosto
+      ctx.fillStyle = '#1f1714';
+      ctx.beginPath();
+      ctx.arc(cx, py + 4.8, 6.8, Math.PI, TAU);
+      ctx.fill();
+      ctx.fillRect(cx - 7.4, py + 4.5, 2.4, 10.5);
+      ctx.fillRect(cx + 5.0, py + 4.5, 2.4, 10.5);
+      // Olhos (vermelho chakra se Manto Kyuubi ativo)
+      const olhoCor = manto ? '#ef4444' : '#261a14';
+      ctx.fillStyle = olhoCor;
+      if (manto) { ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 6; }
+      const ex1 = cx + p.dir * 1.2 - 2.1, ex2 = cx + p.dir * 1.2 + 2.1;
+      if (piscando) {
+        ctx.fillRect(ex1 - 1, py + 6.4, 2.2, 0.8);
+        ctx.fillRect(ex2 - 1, py + 6.4, 2.2, 0.8);
+      } else {
+        ctx.beginPath(); ctx.arc(ex1, py + 6.4, 1.15, 0, TAU); ctx.arc(ex2, py + 6.4, 1.15, 0, TAU); ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+      // Sorriso sutil
+      ctx.strokeStyle = '#9f5246';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx + p.dir * 1.1, py + 8.6, 2.1, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = manto ? '#2a0a0a' : '#0f172a';
+      ctx.beginPath(); ctx.roundRect(px + 2, py, w - 4, 13, 4); ctx.fill();
+      ctx.strokeStyle = manto ? '#ef4444' : '#475569'; ctx.lineWidth = 1; ctx.stroke();
+      const corVisor = manto ? '#ff3b3b' : p.susto > 0 ? '#f87171' : J.celebrar > 0 ? '#4ade80' : '#2dd4bf';
+      ctx.fillStyle = corVisor; ctx.shadowColor = corVisor; ctx.shadowBlur = 8;
+      const vx = p.dir === 1 ? px + 10 : px + 4;
+      ctx.fillRect(vx, piscando ? py + 5.5 : py + 4, 8, piscando ? 1 : 4);
+      ctx.shadowBlur = 0;
+    }
 
     // braço da frente (+ ferramenta)
     const mao = braco(ombroF, aF);
@@ -2534,6 +2614,7 @@
     if (d.tipo === 'perfil') {
       A.silenciadoPeloSite = d.som === false;
       A.aplicarVolumes();
+      J.avatarAlt = Boolean(d.avatarAlt);
       J.perfilSite = { nome: d.nome, nivel: d.nivel, patente: d.patente, xp: d.xp, kcoins: d.kcoins };
       if (J.tela === 'menu') telaMenu();
     }
