@@ -330,6 +330,7 @@ export const INTEGRANTES_PROJETO: readonly IntegranteEquipe[] = [
       'Validação de soquetes, memórias DDR4/DDR5, TDP e folga da fonte',
       'Tela de resultado final com orçamento e estimativa de desempenho',
     ],
+    complemento: 'UniLins · Eng. da Computação',
   },
   {
     id: 'gabriel-rocha',

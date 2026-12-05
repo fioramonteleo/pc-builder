@@ -83,7 +83,7 @@ function CardIntegrante({ integrante }: { integrante: IntegranteEquipe }) {
       <div className="mt-5 flex items-center justify-between gap-2 border-t border-[var(--line)] px-6 py-3.5 text-[0.75rem] text-[var(--muted)]">
         <span className="mono font-bold text-[var(--fg2)]">{integrante.frenteRotulo}</span>
         {integrante.complemento ? (
-          <span className="truncate font-medium text-[var(--fg2)]">{integrante.complemento}</span>
+          <span className="mono truncate text-[0.7rem]">{integrante.complemento}</span>
         ) : (
           <span className="mono text-[0.7rem]">UniLins · Eng. Software</span>
         )}
