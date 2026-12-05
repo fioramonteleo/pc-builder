@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { encryptOptional } from '@/lib/server/crypto';
 import { prisma } from '@/lib/server/db';
+import { isSameOriginRequest } from '@/lib/server/env';
 import { getAuthenticatedUserFromRequest, serializeSafeUser } from '@/lib/server/session';
 
 export const runtime = 'nodejs';
@@ -18,6 +19,9 @@ export async function GET(request: NextRequest) {
 }
 
 export async function PATCH(request: NextRequest) {
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json({ error: 'Origem da requisição não autorizada.' }, { status: 403 });
+  }
   const auth = await getAuthenticatedUserFromRequest(request);
   if (!auth) {
     return NextResponse.json({ error: 'Sessão expirada ou não autenticada.' }, { status: 401 });

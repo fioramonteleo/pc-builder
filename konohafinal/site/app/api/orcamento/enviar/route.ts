@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isSameOriginRequest } from '@/lib/server/env';
 import { getAuthenticatedUserFromRequest } from '@/lib/server/session';
 
 export const runtime = 'nodejs';
@@ -14,6 +15,9 @@ export const dynamic = 'force-dynamic';
  * o Gmail Web já na conta autenticada sem exibir telas de alerta.
  */
 export async function POST(request: NextRequest) {
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json({ error: 'Origem da requisição não autorizada.' }, { status: 403 });
+  }
   const auth = await getAuthenticatedUserFromRequest(request);
   if (!auth) {
     return NextResponse.json({ error: 'Sessão expirada. Entre novamente com sua conta Google.' }, { status: 401 });

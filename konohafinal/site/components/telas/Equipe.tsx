@@ -68,7 +68,7 @@ function CardIntegrante({ integrante }: { integrante: IntegranteEquipe }) {
           {integrante.responsabilidades.length > 0 && (
             <div className="mt-4 rounded-2xl border border-[var(--line)] bg-[var(--ink)]/75 p-4">
               <span className="mono block text-[0.66rem] font-bold uppercase tracking-wider text-[var(--muted)]">
-                O que realizou no projeto
+                Realizações no projeto
               </span>
               <ul className="lista-pontos mt-2 space-y-1.5 text-[0.83rem] leading-snug text-[var(--fg2)]">
                 {integrante.responsabilidades.map((resp) => (

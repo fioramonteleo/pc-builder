@@ -95,7 +95,7 @@ export const REPOSITORIO_GITHUB_URL = 'https://github.com/ViniciusEstev3s/pc-bui
 export const METRICAS_PROJETO = [
   { valor: '191', rotulo: 'Peças reais cadastradas', detalhe: '8 categorias com especificações técnicas' },
   { valor: '174', rotulo: 'Fotos autênticas', detalhe: 'Correspondência visual 1:1 das peças' },
-  { valor: '13', rotulo: 'PCs prontos', detalhe: '7 Gamer + 6 Trabalho por faixa de preço' },
+  { valor: '17', rotulo: 'PCs prontos', detalhe: '9 Gamer + 8 Trabalho por faixa de preço' },
   { valor: '12', rotulo: 'Fases no Quiz Ninja', detalhe: '660 questões no banco · 240 ativas' },
 ] as const;
 
@@ -108,9 +108,9 @@ export const MODULOS_IMPLEMENTADOS: readonly ModuloFuncionalidade[] = [
     destinoHash: 'gamer',
     rotuloAcao: 'Explorar PC Gamer',
     descricao:
-      'Vitrine interativa com 7 configurações gamer ordenadas do menor ao maior preço, permitindo comparar perfis de 1080p a 4K e levar qualquer máquina para personalização.',
+      'Vitrine interativa com 9 configurações gamer ordenadas do menor ao maior preço, permitindo comparar perfis de 1080p a 4K e levar qualquer máquina para personalização.',
     destaques: [
-      '7 configurações balanceadas por orçamento',
+      '9 configurações balanceadas por orçamento',
       'Estimativa de FPS em jogos populares (1080p e 1440p)',
       'Personalização direta no montador em 1 clique',
     ],
@@ -123,9 +123,9 @@ export const MODULOS_IMPLEMENTADOS: readonly ModuloFuncionalidade[] = [
     destinoHash: 'trabalho',
     rotuloAcao: 'Explorar PC Trabalho',
     descricao:
-      '6 máquinas configuradas para estudos, escritório, desenvolvimento de software, AutoCAD, renderização 3D e estações profissionais, com transparência sobre limites de cada setup.',
+      '8 máquinas configuradas para estudos, escritório, desenvolvimento de software, criação de conteúdo, AutoCAD, renderização 3D e estações profissionais, com transparência sobre limites de cada setup.',
     destaques: [
-      '6 perfis: do Home Office econômico à Workstation 3D',
+      '8 perfis: do Home Office econômico à Workstation 3D/IA',
       'Foco em multitarefa, estabilidade e custo-benefício',
       'Comparativo "Pronto ou Montado?"',
     ],
@@ -239,9 +239,9 @@ export const INTEGRANTES_PROJETO: readonly IntegranteEquipe[] = [
     lider: true,
     foto: '/img/equipe/leonardo-fioramonte.jpg',
     descricao:
-      'Liderança técnica e arquitetura em Next.js, React e TypeScript, separando o catálogo de 191 peças e regras da interface com recálculo automático, além das telas principais (13 PCs prontos Gamer e Trabalho), Busca global no topo (peças e glossário) e deploy em produção na Vercel.',
+      'Liderança técnica e arquitetura em Next.js, React e TypeScript, separando o catálogo de 191 peças e regras da interface com recálculo automático, além das telas principais (17 PCs prontos Gamer e Trabalho), Busca global no topo (peças e glossário) e deploy em produção na Vercel.',
     responsabilidades: [
-      'Visão geral das telas principais e 13 PCs prontos (PC Gamer e PC Trabalho)',
+      'Visão geral das telas principais e 17 PCs prontos (PC Gamer e PC Trabalho)',
       'Arquitetura Next.js, React e TypeScript com catálogo de 191 peças desacoplado',
       'Publicação contínua em produção na Vercel (konohahardware.vercel.app)',
       'Busca global do topo integrada a peças e termos do glossário (ex.: VRAM)',
@@ -292,11 +292,11 @@ export const INTEGRANTES_PROJETO: readonly IntegranteEquipe[] = [
     frenteRotulo: 'Time de Desenvolvimento',
     foto: '/img/equipe/breno-martinho.jpg',
     descricao:
-      'Desenvolvimento da Aba do Perfil (login com Google, dados do perfil, conquistas e histórico de envios), proteção de dados (sessão HttpOnly, criptografia AES-256-GCM, aviso LGPD e zero scripts de rastreamento) e controles de Limpar e Desfazer com confirmação no montador.',
+      'Desenvolvimento da Aba do Perfil (login com Google, dados do perfil, conquistas e histórico de envios) e proteção de dados (sessão em cookie HttpOnly, criptografia AES-256-GCM, aviso de privacidade LGPD e zero scripts de rastreamento).',
     responsabilidades: [
       'Aba do Perfil: login Google, perfil, conquistas e histórico de envios',
       'Proteção de dados: cookie HttpOnly, AES-256-GCM, LGPD e zero tracking',
-      'Botões Limpar e Desfazer com confirmação antes de apagar a montagem',
+      'Confirmação de segurança ao limpar a montagem no montador',
     ],
   },
   {
@@ -335,15 +335,15 @@ export const INTEGRANTES_PROJETO: readonly IntegranteEquipe[] = [
     id: 'gabriel-rocha',
     nome: 'Gabriel Rocha Martins',
     iniciais: 'GR',
-    cargo: 'QA (Testes), Visualizador 3D & Desmonte',
+    cargo: 'QA (Testes) & Visualizador 3D',
     frente: 'desenvolvimento',
     frenteRotulo: 'Time de Desenvolvimento',
     foto: '/img/equipe/gabriel-rocha.jpg',
     descricao:
-      'Desenvolvimento do Visualizador 3D do PC Gamer com troca das cores do LED e alerta de incompatibilidade em 3D, do módulo Desmonte e Aprenda sincronizado à rolagem e da suíte de testes automatizados do site.',
+      'Desenvolvimento do Visualizador 3D do PC Gamer com troca das cores do LED, alerta visual de incompatibilidade no visualizador 3D e manutenção da suíte de testes automatizados que conferem os fluxos do site.',
     responsabilidades: [
-      'Visualizador 3D do PC Gamer com troca de cores do LED e incompatibilidade 3D',
-      'Desmonte e Aprenda: PC 3D que se desmonta com a rolagem da página',
+      'Visualizador 3D do PC Gamer com troca das cores do LED',
+      'Validação visual de incompatibilidade no visualizador 3D',
       'Testes automatizados (Playwright) que conferem os fluxos do site',
     ],
   },

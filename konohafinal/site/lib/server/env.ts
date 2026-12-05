@@ -77,3 +77,19 @@ export function getGoogleOAuthConfig() {
 export function isProductionCookie(): boolean {
   return process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL);
 }
+
+/**
+ * Valida se requisições mutáveis (POST/PATCH/DELETE) vieram da mesma origem da aplicação,
+ * adicionando proteção extra contra CSRF além do cookie SameSite=Lax.
+ */
+export function isSameOriginRequest(request: NextRequest | Request): boolean {
+  const originHeader = request.headers.get('origin');
+  if (!originHeader) return true;
+  try {
+    const reqOrigin = new URL(originHeader).origin;
+    const appOrigin = new URL(getAppOrigin(request)).origin;
+    return reqOrigin === appOrigin;
+  } catch {
+    return false;
+  }
+}

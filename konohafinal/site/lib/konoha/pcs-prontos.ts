@@ -153,6 +153,42 @@ export const PCS_GAMER: PcPronto[] = [
     }
   },
   {
+    id: 'gamer-competitivo-esports',
+    nivel: 'Intermediário',
+    etiquetaTopo: 'COMPETITIVO · 3D V-CACHE',
+    tituloCard: 'Competitivo eSports · Ryzen 7 5700X3D & 32GB',
+    nome: 'Konoha Anbu — eSports 240Hz+ (3D V-Cache & RTX 4060)',
+    chamadaCurta: 'Cache L3 empilhado (3D V-Cache) com 32GB DDR4 para taxas de quadros altíssimas em jogos competitivos.',
+    perfilUso: 'Otimizado para CS2, Valorant, Fortnite e Apex Legends em monitores 240Hz/360Hz com 1% lows extremamente estáveis.',
+    imagem: 'img/pecas/pc-studio-2.webp',
+    componentesPrincipais: [
+      'AMD Ryzen 7 5700X3D · 8C/16T 3D V-Cache',
+      'NVIDIA GeForce RTX 4060 · 8GB GDDR6',
+      'ASUS TUF Gaming B550M-Plus · PCIe 4.0',
+      '32GB (2×16GB) Corsair Vengeance DDR4 3600MHz',
+      'Kingston NV2 1TB NVMe · 6000MB/s',
+      'MSI MAG A650BN 650W 80 Plus Bronze',
+      'Montech X3 Mesh · Mid Tower 6 Fans',
+      'DeepCool AK400 · 120mm Tower'
+    ],
+    pecasIds: {
+      cpu: 'cpu-r7-5700x3d',
+      placamae: 'mb-asus-b550m',
+      ram: 'ram-32gb-ddr4',
+      gpu: 'gpu-rtx4060',
+      armazenamento: 'ssd-nvme-1tb',
+      fonte: 'psu-msi-650w',
+      gabinete: 'case-montech-x3',
+      cooler: 'cooler-deepcool-ak400'
+    },
+    preset3D: {
+      corLedHex: '#ff6a13',
+      labelNivel: 'Competitivo eSports — Ryzen 7 5700X3D + RTX 4060 + 32GB',
+      tipoCooler: 'air-tower',
+      tamanhoGpu: 'dual-fan'
+    }
+  },
+  {
     id: 'gamer-intermediario-am5',
     nivel: 'Intermediário',
     etiquetaTopo: 'INTERMEDIÁRIO PLUS · AM5 DDR5',
@@ -220,6 +256,42 @@ export const PCS_GAMER: PcPronto[] = [
     preset3D: {
       corLedHex: '#ff5500',
       labelNivel: 'Nível Avançado — Chassi Airflow (RTX 4070 Super Triple Fan + Water Cooler 240mm)',
+      tipoCooler: 'water-240',
+      tamanhoGpu: 'triple-fan'
+    }
+  },
+  {
+    id: 'gamer-quadhd-rtx5070ti',
+    nivel: 'Avançado',
+    etiquetaTopo: 'ALTO DESEMPENHO · 16GB GDDR7',
+    tituloCard: 'Avançado Plus · Ryzen 7 7800X3D & RTX 5070 Ti',
+    nome: 'Konoha Sannin — Quad HD Ultra & 4K com 16GB GDDR7',
+    chamadaCurta: 'Equilíbrio premium entre 3D V-Cache e 16GB de VRAM GDDR7 para Ray Tracing sem gargalos.',
+    perfilUso: 'Indicado para 1440p Ultra em alta taxa de quadros e entrada sólida em 4K com DLSS 4 e folga de VRAM.',
+    imagem: 'img/pecas/reais/gpu-9-geforce-rtx-5070-ti-nvidia-16gb-gddr7-300w-12v-2x6.jpg',
+    componentesPrincipais: [
+      'AMD Ryzen 7 7800X3D · 8C/16T 3D V-Cache',
+      'NVIDIA GeForce RTX 5070 Ti · 16GB GDDR7',
+      'MSI MAG B650 Tomahawk WiFi · ATX',
+      '32GB (2×16GB) DDR5 6000MHz Dual Channel',
+      'WD Black SN850X 2TB NVMe · 7300MB/s',
+      'XPG Core Reactor II 850W 80 Plus Gold ATX 3.0',
+      'Corsair 4000D Airflow · Mid Tower ATX',
+      'Water Cooler ML240L V2 · 240mm'
+    ],
+    pecasIds: {
+      cpu: 'cpu-r7-7800x3d',
+      placamae: 'mb-msi-b650-atx',
+      ram: 'ram-32gb-ddr5',
+      gpu: 'gpu-9-geforce-rtx-5070-ti-16gb',
+      armazenamento: 'ssd-nvme-2tb',
+      fonte: 'psu-15-xpg-core-reactor-ii-850w-gold',
+      gabinete: 'case-corsair-4000d',
+      cooler: 'cooler-ml240l'
+    },
+    preset3D: {
+      corLedHex: '#ff5500',
+      labelNivel: 'Avançado Plus — Ryzen 7 7800X3D + RTX 5070 Ti 16GB GDDR7',
       tipoCooler: 'water-240',
       tamanhoGpu: 'triple-fan'
     }
@@ -473,6 +545,88 @@ export const PCS_TRABALHO: PcPronto[] = [
     }
   },
   {
+    id: 'trabalho-criador-conteudo',
+    limitacaoCurta: 'Excelente para edição 1080p/4K leve e design; projetos 4K multicâmera pedem 64GB RAM.',
+    nivel: 'Profissional',
+    etiquetaTopo: 'CRIAÇÃO · VÍDEO & DESIGN',
+    tituloCard: 'Criador · Ryzen 5 7600, 32GB DDR5 & RTX 5060',
+    subtitulo: 'Edição de Vídeo, Design Gráfico, Motion e Streaming',
+    chamadaCurta: 'Plataforma AM5 DDR5 com codificador NVENC AV1 para Premiere, DaVinci Resolve, Photoshop e Figma.',
+    finalidade: 'Projetado para designers, social media, editores de vídeo e criadores de conteúdo que precisam de agilidade de renderização com plataforma moderna DDR5.',
+    imagem: 'img/pecas/reais/gpu-6-geforce-rtx-5060-nvidia-8gb-gddr7-115w-12v-2x6.jpg',
+    especificacoesLista: [
+      'AMD Ryzen 5 7600 · 6C/12T até 5.1GHz (AM5)',
+      'NVIDIA GeForce RTX 5060 · 8GB GDDR7 (NVENC AV1)',
+      'MSI PRO B650M-P · AM5 DDR5',
+      '32GB (2×16GB) Kingston Fury Beast DDR5 5600MHz',
+      'Kingston NV2 1TB NVMe · 6000MB/s',
+      'MSI MAG A650BN 650W 80 Plus Bronze',
+      'Corsair 4000D Airflow · ATX',
+      'DeepCool AK400 · 120mm'
+    ],
+    componentesPrincipais: [
+      'AMD Ryzen 5 7600 (AM5 Zen 4) + 32GB DDR5',
+      'NVIDIA GeForce RTX 5060 8GB GDDR7 com NVENC AV1',
+      'SSD Kingston NV2 1TB NVMe'
+    ],
+    memoriaResumo: '32GB (2x16GB) Kingston Fury Beast DDR5 5600MHz',
+    armazenamentoResumo: 'SSD Kingston NV2 1TB M.2 NVMe (6000MB/s)',
+    limitacoes: [
+      '8GB de VRAM atendem muito bem projetos 1080p e 4K padrão; timelines 4K RAW pesadas com efeitos 3D se beneficiam de 12GB ou 16GB de VRAM.'
+    ],
+    pecasIds: {
+      cpu: 'cpu-r5-7600',
+      placamae: 'mb-17-msi-pro-b650m-p',
+      ram: 'ram-8-kingston-fury-beast-32gb-ddr5',
+      gpu: 'gpu-6-geforce-rtx-5060-8gb',
+      armazenamento: 'ssd-nvme-1tb',
+      fonte: 'psu-msi-650w',
+      gabinete: 'case-corsair-4000d',
+      cooler: 'cooler-deepcool-ak400'
+    }
+  },
+  {
+    id: 'trabalho-engenharia-bim',
+    limitacaoCurta: 'Atende Revit, Lumion e AutoCAD 3D com folga; render farms contínuas pedem 64GB RAM.',
+    nivel: 'Profissional',
+    etiquetaTopo: 'ENGENHARIA & BIM · 12GB VRAM',
+    tituloCard: 'Engenharia 3D · Ryzen 7 7800X3D & RTX 4070 Super',
+    subtitulo: 'Revit, SketchUp + V-Ray, Lumion e AutoCAD 3D Avançado',
+    chamadaCurta: '12GB de VRAM GDDR6X, 32GB DDR5 6000MHz e SSD 2TB de altíssima leitura para projetos BIM complexos.',
+    finalidade: 'Ideal para arquitetos e engenheiros que trabalham com maquetes eletrônicas pesadas, iluminação em tempo real e renderização acelerada por GPU.',
+    imagem: 'img/pecas/pc-studio-3.webp',
+    especificacoesLista: [
+      'AMD Ryzen 7 7800X3D · 8C/16T 3D V-Cache',
+      'Gigabyte RTX 4070 Super · 12GB GDDR6X',
+      'MSI MAG B650 Tomahawk WiFi · ATX',
+      '32GB (2×16GB) DDR5 6000MHz Dual Channel',
+      'WD Black SN850X 2TB NVMe · 7300MB/s',
+      'Corsair RM750e 750W 80 Plus Gold Modular',
+      'Corsair 4000D Airflow · ATX',
+      'Water Cooler ML240L V2 · 240mm'
+    ],
+    componentesPrincipais: [
+      'AMD Ryzen 7 7800X3D + Water Cooler ML240L V2 240mm',
+      'Gigabyte GeForce RTX 4070 Super 12GB GDDR6X',
+      '32GB DDR5 6000MHz + WD Black SN850X 2TB NVMe'
+    ],
+    memoriaResumo: '32GB (2x16GB) DDR5 6000MHz Dual Channel',
+    armazenamentoResumo: 'SSD WD Black SN850X 2TB NVMe (7300MB/s)',
+    limitacoes: [
+      'Para nuvens de pontos massivas ou cenas com dezenas de milhões de polígonos simultâneos, recomenda-se a Workstation de 64GB.'
+    ],
+    pecasIds: {
+      cpu: 'cpu-r7-7800x3d',
+      placamae: 'mb-msi-b650-atx',
+      ram: 'ram-32gb-ddr5',
+      gpu: 'gpu-rtx4070s',
+      armazenamento: 'ssd-nvme-2tb',
+      fonte: 'psu-corsair-750w',
+      gabinete: 'case-corsair-4000d',
+      cooler: 'cooler-ml240l'
+    }
+  },
+  {
     id: 'trabalho-workstation-ia',
     limitacaoCurta: 'Estação de topo; exige tomada aterrada e bom fluxo de ar no ambiente.',
     nivel: 'Profissional',
@@ -519,31 +673,26 @@ export const EQUIPE_DESENVOLVIMENTO: { nome: string; iniciais: string; funcao: s
   {
     nome: 'Leonardo Fioramonte de Oliveira',
     iniciais: 'LF',
-    funcao: 'Liderança técnica e integração de dados'
+    funcao: 'Liderança técnica, arquitetura, deploy e busca'
   },
   {
     nome: 'Breno Martinho Denis',
     iniciais: 'BM',
-    funcao: 'Telas iniciais e identidade visual'
-  },
-  {
-    nome: 'Eduardo Francisco Bernardes da Silva',
-    iniciais: 'EF',
-    funcao: 'Catálogo de componentes'
-  },
-  {
-    nome: 'Giovane Betez Romo',
-    iniciais: 'GB',
-    funcao: 'Resumo e orçamento'
+    funcao: 'Aba do Perfil, proteção de dados e LGPD'
   },
   {
     nome: 'Edwin Bono Sanches',
     iniciais: 'EB',
-    funcao: 'Compatibilidade e lógica'
+    funcao: 'Regras de compatibilidade e resultado final'
+  },
+  {
+    nome: 'Giovane Betez Romo',
+    iniciais: 'GB',
+    funcao: 'Gamificação e engajamento educacional'
   },
   {
     nome: 'Gabriel Rocha Martins',
     iniciais: 'GR',
-    funcao: 'Testes e integração'
+    funcao: 'Visualizador 3D, incompatibilidade 3D e testes'
   }
 ];
