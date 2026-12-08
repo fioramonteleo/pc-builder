@@ -2616,6 +2616,25 @@
     if (d.tipo === 'perfil') {
       A.silenciadoPeloSite = d.som === false;
       A.aplicarVolumes();
+      if (d.conquistasJogo && typeof d.conquistasJogo === 'object') {
+        let mudou = false;
+        const idsValidos = new Set(CONQUISTAS.map((c) => c.id));
+        Object.entries(d.conquistasJogo).forEach(([cid, dt]) => {
+          if (idsValidos.has(cid) && !save.conquistas[cid]) {
+            save.conquistas[cid] = typeof dt === 'string' ? dt : new Date().toISOString();
+            mudou = true;
+          }
+        });
+        if (save.conquistas.mestre_konoha) {
+          FASES.forEach((f) => {
+            if (!save.fases[f.n] || !save.fases[f.n].concluida) {
+              save.fases[f.n] = Object.assign({ melhorPontos: 1000, melhorTempo: f.par }, save.fases[f.n] || {}, { concluida: true });
+              mudou = true;
+            }
+          });
+        }
+        if (mudou) gravar();
+      }
       J.perfilSite = { nome: d.nome, nivel: d.nivel, patente: d.patente, xp: d.xp, kcoins: d.kcoins };
       if (J.tela === 'menu') telaMenu();
     }

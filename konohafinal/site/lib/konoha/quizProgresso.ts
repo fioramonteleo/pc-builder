@@ -519,6 +519,7 @@ export function salvarResultadoQuiz(
 
   cachePerfil[chave] = { ...perfil };
   emitirMudanca();
+  enviarProgressoParaNuvem(perfil);
   return {
     patente,
     xpGanho,
@@ -639,6 +640,7 @@ export function registrarRecompensaJogo(
 
   cachePerfil[chave] = { ...perfil };
   emitirMudanca();
+  enviarProgressoParaNuvem(perfil);
 
   return {
     xpGanho,
@@ -723,6 +725,133 @@ export function migrarProgressoConvidadoParaGoogle(emailGoogle: string, nome?: s
   cachePerfil[chaveGoogle] = { ...perfilGoogle };
   delete cachePerfil[obterChaveStorage('visitante')];
   emitirMudanca();
+  enviarProgressoParaNuvem(perfilGoogle);
+}
+
+function enviarProgressoParaNuvem(perfil: PerfilProgressoQuiz): void {
+  if (typeof window === 'undefined') return;
+  const email = perfil.email?.trim().toLowerCase();
+  if (!email || email === 'visitante' || email.endsWith('@konohahardware.com.br')) return;
+  void fetch('/api/user-data', {
+    method: 'PUT',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ quizProgress: perfil }),
+  }).catch(() => {});
+}
+
+export async function sincronizarProgressoNuvem(email: string): Promise<void> {
+  if (typeof window === 'undefined' || !email) return;
+  const emailLimpo = email.trim().toLowerCase();
+  if (!emailLimpo || emailLimpo === 'visitante' || emailLimpo.endsWith('@konohahardware.com.br')) return;
+
+  try {
+    const resp = await fetch('/api/user-data', {
+      method: 'GET',
+      credentials: 'include',
+      cache: 'no-store',
+    });
+    if (!resp.ok) return;
+    const payload = (await resp.json()) as { quizProgress?: Partial<PerfilProgressoQuiz> | null };
+    const nuvem = payload.quizProgress;
+    const local = obterProgressoUsuario(emailLimpo);
+
+    // Absorve também conquistas já desbloqueadas no save local do mini-game do gabinete neste dispositivo
+    const conquistasIframe: Record<string, string> = {};
+    try {
+      const rawGame = localStorage.getItem('hq_operacao_gabinete_v1');
+      if (rawGame) {
+        const parsedGame = JSON.parse(rawGame) as { conquistas?: Record<string, string> };
+        if (parsedGame?.conquistas && typeof parsedGame.conquistas === 'object') {
+          Object.assign(conquistasIframe, parsedGame.conquistas);
+        }
+      }
+    } catch {
+      /* ignora */
+    }
+
+    const conquistasCombinadas: Record<string, string> = {
+      ...(nuvem?.conquistasJogo || {}),
+      ...(local.conquistasJogo || {}),
+      ...conquistasIframe,
+    };
+
+    const temasCombinados: Record<string, ResumoTemaProgresso> = { ...(nuvem?.temas || {}) };
+    for (const [temaId, st] of Object.entries(local.temas || {})) {
+      const atual = temasCombinados[temaId];
+      if (!atual) {
+        temasCombinados[temaId] = st;
+      } else {
+        temasCombinados[temaId] = {
+          ...atual,
+          ...st,
+          melhorAcertos: Math.max(atual.melhorAcertos || 0, st.melhorAcertos || 0),
+          tentativas: Math.max(atual.tentativas || 0, st.tentativas || 0),
+        };
+      }
+    }
+
+    const histMapa = new Map<string, ItemHistoricoQuiz>();
+    for (const h of [...(nuvem?.historico || []), ...(local.historico || [])]) {
+      if (h?.id) histMapa.set(h.id, h);
+    }
+    const historicoCombinado = Array.from(histMapa.values())
+      .sort((a, b) => Date.parse(b.dataISO || '') - Date.parse(a.dataISO || ''))
+      .slice(0, 40);
+
+    const totalXp = Math.max(nuvem?.totalXp || 0, local.totalXp || 0);
+    const kcoins = Math.max(nuvem?.kcoins || 0, local.kcoins || 0);
+    const totalJogos = Math.max(nuvem?.totalJogos || 0, local.totalJogos || 0);
+    const totalAcertos = Math.max(nuvem?.totalAcertos || 0, local.totalAcertos || 0);
+    const totalPerguntasRespondidas = Math.max(
+      nuvem?.totalPerguntasRespondidas || 0,
+      local.totalPerguntasRespondidas || 0,
+    );
+    const infoNivel = calcularNivelEProgressoXP(totalXp);
+
+    const combinado: PerfilProgressoQuiz = {
+      ...local,
+      ...(nuvem || {}),
+      email: emailLimpo,
+      nome: local.nome || nuvem?.nome,
+      foto: local.foto || nuvem?.foto,
+      totalXp,
+      kcoins,
+      nivel: infoNivel.nivel,
+      patenteGeral: infoNivel.patente,
+      totalJogos,
+      totalAcertos,
+      totalPerguntasRespondidas,
+      taxaAcertosGeral:
+        totalPerguntasRespondidas > 0 ? Math.round((totalAcertos / totalPerguntasRespondidas) * 100) : 0,
+      temas: temasCombinados,
+      conquistasJogo: conquistasCombinadas,
+      historico: historicoCombinado,
+    };
+
+    const chave = obterChaveStorage(emailLimpo);
+    try {
+      localStorage.setItem(chave, JSON.stringify(combinado));
+    } catch {
+      /* ignora */
+    }
+    cachePerfil[chave] = { ...combinado };
+    emitirMudanca();
+
+    const nuvemConqCount = Object.keys(nuvem?.conquistasJogo || {}).length;
+    const combConqCount = Object.keys(conquistasCombinadas).length;
+    if (
+      !nuvem ||
+      combConqCount > nuvemConqCount ||
+      totalXp > (nuvem.totalXp || 0) ||
+      kcoins > (nuvem.kcoins || 0) ||
+      historicoCombinado.length > (nuvem.historico?.length || 0)
+    ) {
+      enviarProgressoParaNuvem(combinado);
+    }
+  } catch {
+    /* segue offline */
+  }
 }
 
 export function limparHistoricoUsuario(email?: string | null): void {
@@ -754,10 +883,13 @@ export function useProgressoQuiz(email?: string | null): PerfilProgressoQuiz {
 // Ouvinte de mudança de autenticação para migração automática de visitante para conta Google
 if (typeof window !== 'undefined') {
   window.addEventListener('konoha:auth-change', (e: Event) => {
-    const custom = e as CustomEvent<{ email?: string; nome?: string; foto?: string } | null>;
+    const custom = e as CustomEvent<{ email?: string; nome?: string; foto?: string; demo?: boolean } | null>;
     const usuario = custom.detail;
     if (usuario?.email) {
       migrarProgressoConvidadoParaGoogle(usuario.email, usuario.nome, usuario.foto);
+      if (!usuario.demo) {
+        void sincronizarProgressoNuvem(usuario.email);
+      }
     }
   });
 

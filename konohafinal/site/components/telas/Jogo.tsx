@@ -66,10 +66,11 @@ export default function Jogo() {
         xp: progresso.totalXp,
         kcoins: progresso.kcoins || 0,
         som,
+        conquistasJogo: progresso.conquistasJogo || {},
       },
       window.location.origin
     );
-  }, [usuario?.nome, progresso.nome, progresso.totalXp, progresso.kcoins, infoNivel.nivel, infoNivel.dadosPatente.nome, som]);
+  }, [usuario?.nome, progresso.nome, progresso.totalXp, progresso.kcoins, progresso.conquistasJogo, infoNivel.nivel, infoNivel.dadosPatente.nome, som]);
 
   // Sincroniza perfil sempre que XP/K-Coins ou login mudarem
   useEffect(() => {

@@ -22,8 +22,20 @@ model User {
   updatedAt      DateTime     @updatedAt @map("updated_at")
   oauthTokens    OAuthToken[]
   sessions       Session[]
+  progress       UserProgress?
 
   @@map("users")
+}
+
+model UserProgress {
+  id           String   @id @default(cuid())
+  userId       String   @unique @map("user_id")
+  quizProgress Json?    @map("quiz_progress")
+  emailHistory Json?    @map("email_history")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_progress")
 }
 
 model OAuthToken {
