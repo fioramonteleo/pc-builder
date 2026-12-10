@@ -238,32 +238,10 @@ export default function Inicio() {
 
   return (
     <div className="gutter tela">
-      <div className="mx-auto max-w-[1180px]">
-        <section className="grid items-center gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]" aria-labelledby="titulo-inicio">
-          <div>
-            <h1 id="titulo-inicio" className="display text-[clamp(2rem,5vw,3.4rem)] font-[800] leading-[1.02]">
-              Monte seu PC <span className="text-gradient">sem medo de errar.</span>
-            </h1>
-            <p className="mt-4 max-w-[52ch] text-[1.05rem] leading-relaxed text-[var(--fg2)]">
-              Entenda o que cada peça faz, escolha só peças que funcionam juntas e veja o preço e o desempenho antes de comprar.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href="#montar" className="btn btn-primario">
-                {qtd > 0 ? `Continuar minha montagem (${qtd}/8)` : 'Montar meu PC'} <span aria-hidden>→</span>
-              </a>
-              <a href="#aprendizado" className="btn btn-secundario">
-                Ir para Central de Aprendizado
-              </a>
-            </div>
-          </div>
-          <div className="mx-auto w-full max-w-[420px] overflow-hidden rounded-[22px] border border-[var(--line)] bg-[#0d0f12]">
-            <img src="img/pecas/hero-pc-gamer.webp" alt="Gabinete gamer aberto, com fans iluminadas em laranja" className="aspect-square h-full w-full object-cover" />
-          </div>
-        </section>
-
-        {/* CARROSSEL 3D ESTILO COVERFLOW COM CENÁRIOS NATURAIS DE NARUTO E LEVITAÇÃO DO PC */}
+      <div className="mx-auto max-w-[1320px]">
+        {/* CARROSSEL 3D CURVO PANORÂMICO COM CENÁRIOS NATURAIS DE KONOHA E LEVITAÇÃO DOS PCS */}
         <section
-          className="mt-14"
+          className="pt-2"
           aria-labelledby="titulo-caminhos"
           aria-roledescription="carrossel"
           onMouseEnter={() => setPausado(true)}
@@ -271,21 +249,19 @@ export default function Inicio() {
           onFocusCapture={() => setPausado(true)}
           onBlurCapture={() => setPausado(false)}
         >
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <span className="eyebrow">Vila da Folha · Explore a Plataforma</span>
-              <h2 id="titulo-caminhos" className="mt-1 text-[1.3rem] font-extrabold text-[var(--fg)]">
-                Por onde você quer começar?
-              </h2>
-            </div>
-            <p className="text-[0.84rem] text-[var(--muted)]">
-              Passe o mouse sobre o card central ou navegue pelas setas para explorar cada aba.
+          <div className="text-center">
+            <span className="eyebrow">Vila da Folha · Konoha Hardware</span>
+            <h1 id="titulo-caminhos" className="display mt-2 text-[clamp(1.75rem,4vw,2.75rem)] font-[800] leading-[1.05] text-[var(--fg)]">
+              Explore o <span className="text-gradient">Konoha Hardware</span>
+            </h1>
+            <p className="mx-auto mt-2.5 max-w-[56ch] text-[0.95rem] leading-relaxed text-[var(--fg2)]">
+              Passe o mouse sobre os cards para ver os PCs em destaque ou navegue pelo carrossel curvo para escolher sua jornada.
             </p>
           </div>
 
           <div
-            className="relative mt-6 flex h-[430px] items-center justify-center overflow-hidden sm:h-[460px]"
-            style={{ perspective: '1200px' }}
+            className="relative mt-6 flex h-[430px] items-center justify-center overflow-hidden sm:h-[470px]"
+            style={{ perspective: '950px', perspectiveOrigin: '50% 50%' }}
             onTouchStart={(e) => {
               touchStartX.current = e.touches[0]?.clientX ?? null;
             }}
@@ -297,7 +273,7 @@ export default function Inicio() {
               touchStartX.current = null;
             }}
           >
-            {/* Setas circulares nas laterais (estilo Coverflow) */}
+            {/* Setas circulares nas laterais */}
             <button
               type="button"
               onClick={() => avancar(-1)}
@@ -316,17 +292,18 @@ export default function Inicio() {
               <span aria-hidden>›</span>
             </button>
 
-            {/* Cards em leque 3D */}
+            {/* Cards posicionados em arco cilíndrico côncavo (carrossel 3D curvo) */}
             {CAMINHOS.map((card, idx) => {
               const diff = diferencaCircular(idx, ativo, CAMINHOS.length);
               const absDiff = Math.abs(diff);
               const visivel = absDiff <= 2;
               const ehCentro = diff === 0;
 
-              const translateX = diff === 0 ? 0 : diff === 1 ? 215 : diff === -1 ? -215 : diff > 1 ? 375 : -375;
-              const scale = ehCentro ? 1 : absDiff === 1 ? 0.85 : 0.72;
-              const rotateY = ehCentro ? 0 : diff > 0 ? -16 : 16;
-              const opacity = !visivel ? 0 : ehCentro ? 1 : absDiff === 1 ? 0.92 : 0.68;
+              // Geometria de cilindro côncavo: laterais curvam para dentro envolvendo o espectador
+              const anguloDeg = diff * -24;
+              const translateX = diff === 0 ? 0 : diff === 1 ? 285 : diff === -1 ? -285 : diff > 1 ? 540 : -540;
+              const translateZ = ehCentro ? -110 : absDiff === 1 ? -65 : 28;
+              const opacity = !visivel ? 0 : ehCentro ? 1 : absDiff === 1 ? 0.94 : 0.78;
               const zIndex = ehCentro ? 30 : absDiff === 1 ? 20 : 10;
 
               return (
@@ -335,17 +312,17 @@ export default function Inicio() {
                   initial={false}
                   animate={{
                     x: translateX,
-                    scale,
-                    rotateY,
+                    z: translateZ,
+                    rotateY: anguloDeg,
                     opacity,
                   }}
                   transition={
                     reduzirAnimacoes
                       ? { duration: 0.01 }
-                      : { type: 'spring', stiffness: 260, damping: 28, mass: 0.9 }
+                      : { type: 'spring', stiffness: 240, damping: 28, mass: 0.95 }
                   }
                   style={{ zIndex, transformStyle: 'preserve-3d' }}
-                  className={`absolute w-[268px] sm:w-[295px] ${!visivel ? 'pointer-events-none' : ''}`}
+                  className={`absolute w-[258px] sm:w-[280px] ${!visivel ? 'pointer-events-none' : ''}`}
                 >
                   <a
                     href={card.href}
@@ -357,10 +334,10 @@ export default function Inicio() {
                     }}
                     tabIndex={visivel ? 0 : -1}
                     aria-current={ehCentro ? 'true' : undefined}
-                    className={`group relative block h-[395px] overflow-hidden rounded-[26px] border-2 transition-shadow duration-300 sm:h-[420px] ${
+                    className={`group relative block h-[385px] overflow-hidden rounded-[22px] border-2 transition-shadow duration-300 sm:h-[415px] ${
                       ehCentro
-                        ? 'border-[#111] shadow-[0_24px_48px_-18px_rgba(17,17,17,0.45),6px_6px_0_var(--violet)]'
-                        : 'border-[rgba(17,17,17,0.35)] shadow-lg'
+                        ? 'border-[#111] shadow-[0_24px_48px_-16px_rgba(17,17,17,0.45),6px_6px_0_var(--violet)]'
+                        : 'border-[rgba(17,17,17,0.35)] shadow-xl'
                     }`}
                   >
                     {/* Fundo orgânico de natureza estilo Naruto (Vila da Folha) */}
@@ -381,7 +358,7 @@ export default function Inicio() {
 
                       {/* PC / Cenário do game que LEVITA suavemente ao passar o mouse */}
                       <div className="relative my-auto flex flex-col items-center justify-center py-2">
-                        <div className="relative w-[178px] transition-all duration-500 ease-out group-hover:-translate-y-4 group-hover:scale-[1.06] sm:w-[196px]">
+                        <div className="relative w-[172px] transition-all duration-500 ease-out group-hover:-translate-y-4 group-hover:scale-[1.06] sm:w-[190px]">
                           <img
                             src={card.imagem}
                             alt={card.imagemAlt}
@@ -397,15 +374,15 @@ export default function Inicio() {
 
                       {/* Título, descrição e chamada na base escura legível */}
                       <div className="text-white">
-                        <h3 className="display text-[1.12rem] font-[800] leading-tight text-white drop-shadow-xs">
+                        <h2 className="display text-[1.1rem] font-[800] leading-tight text-white drop-shadow-xs">
                           {card.titulo}
-                        </h3>
+                        </h2>
                         <p className="mt-1.5 line-clamp-2 text-[0.82rem] leading-snug text-amber-50/90">
                           {card.texto}
                         </p>
                         <div className="mt-3 flex items-center justify-between">
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ff6a13] px-3.5 py-1.5 text-[0.76rem] font-extrabold text-[#111] shadow-xs transition-transform duration-300 group-hover:translate-x-1">
-                            <span>{ehCentro ? 'Explorar aba' : 'Ver em destaque'}</span>
+                            <span>{ehCentro ? 'Explorar aba' : 'Centralizar'}</span>
                             <span aria-hidden>→</span>
                           </span>
                           <span className="mono text-[0.68rem] font-bold text-amber-100/80">
@@ -420,7 +397,7 @@ export default function Inicio() {
             })}
           </div>
 
-          {/* Indicadores clicáveis */}
+          {/* Indicadores clicáveis + atalhos rápidos */}
           <div className="mt-3 flex items-center justify-center gap-2" role="tablist" aria-label="Navegar entre os cards do carrossel">
             {CAMINHOS.map((c, idx) => {
               const isAtivo = idx === ativo;
@@ -440,13 +417,14 @@ export default function Inicio() {
             })}
           </div>
 
-          <p className="mt-6 text-[0.92rem] text-[var(--fg2)]">
-            Não conhece algum termo? Use a busca no topo ou abra as{' '}
-            <a href="#duvidas" className="link-texto">
-              dúvidas e o glossário
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <a href="#montar" className="btn btn-primario">
+              {qtd > 0 ? `Continuar minha montagem (${qtd}/8)` : 'Montar meu PC'} <span aria-hidden>→</span>
             </a>
-            .
-          </p>
+            <a href="#duvidas" className="btn btn-secundario">
+              Dúvidas e Glossário
+            </a>
+          </div>
         </section>
       </div>
     </div>
