@@ -1,6 +1,7 @@
 'use client';
 import { useMemo, useSyncExternalStore } from 'react';
 import { definirPreferencia, lerPreferencia } from '@/lib/preferencias';
+import type { CategoriaLojaKcoins, EquipadosLoja } from '@/lib/konoha/lojaKcoins';
 
 export type PatenteNinja =
   | 'ESTUDANTE'
@@ -251,6 +252,8 @@ export interface PerfilProgressoQuiz {
   totalXp: number;
   kcoins: number;
   conquistasJogo: Record<string, string>;
+  itensLoja?: string[];
+  equipadosLoja?: EquipadosLoja;
   nivel: number;
   patenteGeral: PatenteNinja;
   totalJogos: number;
@@ -294,6 +297,8 @@ export function criarPerfilVazio(email: string = 'visitante', nome?: string): Pe
     totalXp: 0,
     kcoins: 0,
     conquistasJogo: {},
+    itensLoja: [],
+    equipadosLoja: { chassi3d: 'chassi-padrao', cabos3d: 'cabos-padrao', led3d: 'led-padrao', mesa2d: [] },
     nivel: infoNivel.nivel,
     patenteGeral: infoNivel.patente,
     totalJogos: 0,
@@ -345,6 +350,20 @@ function normalizarPerfilSalvo(perfil: any, email: string): PerfilProgressoQuiz 
     totalXp,
     kcoins: Math.max(0, Number(perfil.kcoins) || 0),
     conquistasJogo: perfil.conquistasJogo && typeof perfil.conquistasJogo === 'object' ? { ...perfil.conquistasJogo } : {},
+    itensLoja: Array.isArray(perfil.itensLoja)
+      ? Array.from(new Set(perfil.itensLoja.filter((x: unknown): x is string => typeof x === 'string')))
+      : [],
+    equipadosLoja:
+      perfil.equipadosLoja && typeof perfil.equipadosLoja === 'object'
+        ? {
+            chassi3d: typeof perfil.equipadosLoja.chassi3d === 'string' ? perfil.equipadosLoja.chassi3d : 'chassi-padrao',
+            cabos3d: typeof perfil.equipadosLoja.cabos3d === 'string' ? perfil.equipadosLoja.cabos3d : 'cabos-padrao',
+            led3d: typeof perfil.equipadosLoja.led3d === 'string' ? perfil.equipadosLoja.led3d : 'led-padrao',
+            mesa2d: Array.isArray(perfil.equipadosLoja.mesa2d)
+              ? Array.from(new Set(perfil.equipadosLoja.mesa2d.filter((x: unknown): x is string => typeof x === 'string')))
+              : [],
+          }
+        : { chassi3d: 'chassi-padrao', cabos3d: 'cabos-padrao', led3d: 'led-padrao', mesa2d: [] },
     nivel: infoNivel.nivel,
     patenteGeral: infoNivel.patente,
     totalJogos: Number(perfil.totalJogos) || 0,
@@ -704,6 +723,17 @@ export function migrarProgressoConvidadoParaGoogle(emailGoogle: string, nome?: s
     ...(perfilConvidado.conquistasJogo || {}),
     ...(perfilGoogle.conquistasJogo || {}),
   };
+  perfilGoogle.itensLoja = Array.from(
+    new Set([...(perfilGoogle.itensLoja || []), ...(perfilConvidado.itensLoja || [])]),
+  );
+  perfilGoogle.equipadosLoja = {
+    chassi3d: perfilGoogle.equipadosLoja?.chassi3d || perfilConvidado.equipadosLoja?.chassi3d || 'chassi-padrao',
+    cabos3d: perfilGoogle.equipadosLoja?.cabos3d || perfilConvidado.equipadosLoja?.cabos3d || 'cabos-padrao',
+    led3d: perfilGoogle.equipadosLoja?.led3d || perfilConvidado.equipadosLoja?.led3d || 'led-padrao',
+    mesa2d: Array.from(
+      new Set([...(perfilGoogle.equipadosLoja?.mesa2d || []), ...(perfilConvidado.equipadosLoja?.mesa2d || [])]),
+    ),
+  };
   perfilGoogle.taxaAcertosGeral =
     perfilGoogle.totalPerguntasRespondidas > 0
       ? Math.round((perfilGoogle.totalAcertos / perfilGoogle.totalPerguntasRespondidas) * 100)
@@ -809,6 +839,18 @@ export async function sincronizarProgressoNuvem(email: string): Promise<void> {
     );
     const infoNivel = calcularNivelEProgressoXP(totalXp);
 
+    const itensLojaCombinados = Array.from(
+      new Set([...(nuvem?.itensLoja || []), ...(local.itensLoja || [])]),
+    );
+    const equipadosCombinados: EquipadosLoja = {
+      chassi3d: local.equipadosLoja?.chassi3d || nuvem?.equipadosLoja?.chassi3d || 'chassi-padrao',
+      cabos3d: local.equipadosLoja?.cabos3d || nuvem?.equipadosLoja?.cabos3d || 'cabos-padrao',
+      led3d: local.equipadosLoja?.led3d || nuvem?.equipadosLoja?.led3d || 'led-padrao',
+      mesa2d: Array.from(
+        new Set([...(nuvem?.equipadosLoja?.mesa2d || []), ...(local.equipadosLoja?.mesa2d || [])]),
+      ),
+    };
+
     const combinado: PerfilProgressoQuiz = {
       ...local,
       ...(nuvem || {}),
@@ -826,6 +868,8 @@ export async function sincronizarProgressoNuvem(email: string): Promise<void> {
         totalPerguntasRespondidas > 0 ? Math.round((totalAcertos / totalPerguntasRespondidas) * 100) : 0,
       temas: temasCombinados,
       conquistasJogo: conquistasCombinadas,
+      itensLoja: itensLojaCombinados,
+      equipadosLoja: equipadosCombinados,
       historico: historicoCombinado,
     };
 
@@ -845,6 +889,7 @@ export async function sincronizarProgressoNuvem(email: string): Promise<void> {
       combConqCount > nuvemConqCount ||
       totalXp > (nuvem.totalXp || 0) ||
       kcoins > (nuvem.kcoins || 0) ||
+      itensLojaCombinados.length > (nuvem.itensLoja?.length || 0) ||
       historicoCombinado.length > (nuvem.historico?.length || 0)
     ) {
       enviarProgressoParaNuvem(combinado);
@@ -852,6 +897,95 @@ export async function sincronizarProgressoNuvem(email: string): Promise<void> {
   } catch {
     /* segue offline */
   }
+}
+
+export function comprarItemLoja(
+  email: string | null | undefined,
+  itemId: string,
+  categoria: CategoriaLojaKcoins,
+  preco: number,
+): { ok: boolean; motivo?: string; progresso: PerfilProgressoQuiz } {
+  const perfil = obterProgressoUsuario(email);
+  if (typeof window === 'undefined') {
+    return { ok: false, motivo: 'Indisponível no servidor.', progresso: perfil };
+  }
+  const jaPossui = (perfil.itensLoja || []).includes(itemId) || preco <= 0;
+  if (jaPossui) {
+    return { ok: true, progresso: equiparItemLoja(email, categoria, itemId) };
+  }
+  if ((perfil.kcoins || 0) < preco) {
+    return { ok: false, motivo: `Saldo insuficiente. Faltam ${preco - (perfil.kcoins || 0)} K-Coins.`, progresso: perfil };
+  }
+
+  const chave = obterChaveStorage(email);
+  const atualizado: PerfilProgressoQuiz = {
+    ...perfil,
+    kcoins: Math.max(0, (perfil.kcoins || 0) - preco),
+    itensLoja: Array.from(new Set([...(perfil.itensLoja || []), itemId])),
+    equipadosLoja: {
+      ...(perfil.equipadosLoja || { chassi3d: 'chassi-padrao', cabos3d: 'cabos-padrao', led3d: 'led-padrao', mesa2d: [] }),
+    },
+  };
+
+  if (categoria === 'mesa2d') {
+    atualizado.equipadosLoja!.mesa2d = Array.from(new Set([...(atualizado.equipadosLoja?.mesa2d || []), itemId]));
+  } else {
+    atualizado.equipadosLoja![categoria] = itemId;
+  }
+
+  try {
+    localStorage.setItem(chave, JSON.stringify(atualizado));
+  } catch {
+    /* segue */
+  }
+  cachePerfil[chave] = { ...atualizado };
+  emitirMudanca();
+  enviarProgressoParaNuvem(atualizado);
+  return { ok: true, progresso: atualizado };
+}
+
+export function equiparItemLoja(
+  email: string | null | undefined,
+  categoria: CategoriaLojaKcoins,
+  itemId: string,
+): PerfilProgressoQuiz {
+  const perfil = obterProgressoUsuario(email);
+  if (typeof window === 'undefined') return perfil;
+
+  const chave = obterChaveStorage(email);
+  const equipAtual: EquipadosLoja = {
+    chassi3d: perfil.equipadosLoja?.chassi3d || 'chassi-padrao',
+    cabos3d: perfil.equipadosLoja?.cabos3d || 'cabos-padrao',
+    led3d: perfil.equipadosLoja?.led3d || 'led-padrao',
+    mesa2d: [...(perfil.equipadosLoja?.mesa2d || [])],
+  };
+
+  if (categoria === 'mesa2d') {
+    const lista = new Set(equipAtual.mesa2d || []);
+    if (lista.has(itemId)) {
+      lista.delete(itemId);
+    } else {
+      lista.add(itemId);
+    }
+    equipAtual.mesa2d = Array.from(lista);
+  } else {
+    equipAtual[categoria] = itemId;
+  }
+
+  const atualizado: PerfilProgressoQuiz = {
+    ...perfil,
+    equipadosLoja: equipAtual,
+  };
+
+  try {
+    localStorage.setItem(chave, JSON.stringify(atualizado));
+  } catch {
+    /* segue */
+  }
+  cachePerfil[chave] = { ...atualizado };
+  emitirMudanca();
+  enviarProgressoParaNuvem(atualizado);
+  return atualizado;
 }
 
 export function limparHistoricoUsuario(email?: string | null): void {

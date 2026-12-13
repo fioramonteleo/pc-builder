@@ -7,6 +7,8 @@ import { calcularNivelEProgressoXP, useProgressoQuiz } from '@/lib/konoha/quizPr
 import { PARTS } from '@/lib/parts';
 import { irPara, rolarPara, useRota } from '@/lib/rotas';
 import { scene, setScene, useSceneState, type Phase } from '@/lib/store';
+import LojaKcoins from '@/components/aprendizado/LojaKcoins';
+import RankingTurma from '@/components/aprendizado/RankingTurma';
 
 function CarregandoModulo({ nome }: { nome: string }) {
   return (
@@ -610,6 +612,12 @@ export default function Aprendizado() {
                 </article>
               </div>
             </section>
+
+            {/* Loja de K-Coins para Skins 3D e Mesa 2D */}
+            <LojaKcoins />
+
+            {/* Ranking da Turma (Leaderboard ao vivo via PostgreSQL) */}
+            <RankingTurma />
 
             {/* Rodapé complementar da Central: ponte para Montador e Glossário */}
             <section className="mt-12 rounded-[22px] border border-[var(--line)] bg-[var(--ink)] p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">

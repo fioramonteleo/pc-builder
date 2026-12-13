@@ -1903,6 +1903,70 @@
     ctx.fillStyle = '#ff6a13';
     ctx.beginPath(); ctx.arc(1442, 474, 3, 0, TAU); ctx.fill();
 
+    // Itens desbloqueados na Loja de K-Coins para a mesa gamer 2D
+    const itensMesa = Array.isArray(J.mesaItens) ? J.mesaItens : [];
+    if (itensMesa.includes('mesa-lightbar')) {
+      // Barra Ambilight Pro no topo do monitor com gradiente animado
+      const gBar = ctx.createLinearGradient(1088, 244, 1322, 244);
+      gBar.addColorStop(0, `hsl(${(t * 70) % 360}, 95%, 58%)`);
+      gBar.addColorStop(0.5, `hsl(${(t * 70 + 120) % 360}, 95%, 58%)`);
+      gBar.addColorStop(1, `hsl(${(t * 70 + 240) % 360}, 95%, 58%)`);
+      rr(1088, 240, 234, 6, 3, gBar, '#0f172a');
+      glow(1205, 242, 110, 'rgba(6, 182, 212, A)', 0.18 + 0.05 * Math.sin(t * 3));
+    }
+    if (itensMesa.includes('mesa-bonsai')) {
+      // Bonsai da Vila da Folha em vaso cerâmico à esquerda do monitor (x=996..1046)
+      rr(1002, 502, 36, 19, 4, '#9a3412', '#431407');
+      ctx.fillStyle = '#3f2e21';
+      ctx.fillRect(1006, 500, 28, 4);
+      // Tronco orgânico
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 4.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(1020, 500);
+      ctx.quadraticCurveTo(1013, 484, 1024, 472);
+      ctx.stroke();
+      // Copa verde Konoha
+      ctx.fillStyle = '#15803d';
+      ctx.beginPath(); ctx.arc(1024, 466, 14, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#22c55e';
+      ctx.beginPath(); ctx.arc(1014, 472, 10, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(1033, 470, 9, 0, TAU); ctx.fill();
+    }
+    if (itensMesa.includes('mesa-caneca')) {
+      // Caneca Café Dev Konoha com vapor animado (x=1044..1068)
+      rr(1046, 501, 18, 20, 3, '#ea580c', '#fff7ed');
+      ctx.strokeStyle = '#ea580c';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(1065, 511, 5, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255, 247, 237, 0.55)';
+      ctx.lineWidth = 1.6;
+      for (let s = 0; s < 2; s++) {
+        const sx = 1051 + s * 7;
+        const dy = Math.sin(t * 3 + s) * 2.5;
+        ctx.beginPath();
+        ctx.moveTo(sx, 497);
+        ctx.quadraticCurveTo(sx + dy, 490, sx - dy, 483);
+        ctx.stroke();
+      }
+    }
+    if (itensMesa.includes('mesa-trofeu')) {
+      // Troféu Hokage de Hardware dourado ao lado do headset (x=1544..1582)
+      rr(1552, 513, 24, 8, 2, '#78350f', '#fbbf24');
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(1561, 498, 6, 15);
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.moveTo(1551, 478); ctx.lineTo(1577, 478); ctx.lineTo(1572, 499); ctx.lineTo(1556, 499);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(1551, 486, 5, Math.PI / 2, Math.PI * 1.5); ctx.stroke();
+      ctx.beginPath(); ctx.arc(1577, 486, 5, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+      glow(1564, 486, 26, 'rgba(250, 204, 21, A)', 0.16 + 0.06 * Math.sin(t * 2.8));
+    }
+
     // Plaquinha discreta na parede indicando a bancada
     rr(1382, 268, 156, 36, 5, 'rgba(15, 23, 42, 0.78)', 'rgba(255, 106, 19, 0.45)');
     ctx.font = 'bold 8px "JetBrains Mono", monospace';
@@ -2636,6 +2700,9 @@
         if (mudou) gravar();
       }
       J.perfilSite = { nome: d.nome, nivel: d.nivel, patente: d.patente, xp: d.xp, kcoins: d.kcoins };
+      if (Array.isArray(d.mesaItens)) {
+        J.mesaItens = d.mesaItens;
+      }
       if (J.tela === 'menu') telaMenu();
     }
   });

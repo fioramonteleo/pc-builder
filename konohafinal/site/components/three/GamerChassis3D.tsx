@@ -35,6 +35,9 @@ import {
   type TierType,
 } from './gamer/dados';
 import { CATALOGO_PECAS, buscarPecaPorId } from '@/lib/konoha/pecas';
+import { useUsuario } from '@/lib/auth';
+import { buscarItemLoja } from '@/lib/konoha/lojaKcoins';
+import { useProgressoQuiz } from '@/lib/konoha/quizProgresso';
 import type { Selecao } from '@/lib/konoha/tipos';
 import { montagem, quantidadeEscolhida } from '@/lib/montagem';
 import { ModeloGabinete, VivoCtx, type Vivo } from './gamer/Modelo';
@@ -240,6 +243,21 @@ function Termometro({ rotulo, leitura }: { rotulo: string; leitura: LeituraTemp 
    --------------------------------------------------------------------------- */
 
 export default function GamerChassis3D({ tier }: { tier: TierType }) {
+  const usuario = useUsuario();
+  const progresso = useProgressoQuiz(usuario?.email);
+  const skinChassi = useMemo(
+    () => buscarItemLoja(progresso.equipadosLoja?.chassi3d)?.config3d,
+    [progresso.equipadosLoja?.chassi3d],
+  );
+  const skinCabosCor = useMemo(
+    () => buscarItemLoja(progresso.equipadosLoja?.cabos3d)?.config3d?.corPrimaria,
+    [progresso.equipadosLoja?.cabos3d],
+  );
+  const efeitoLedExtra = useMemo(
+    () => buscarItemLoja(progresso.equipadosLoja?.led3d)?.config3d?.efeitoExtra,
+    [progresso.equipadosLoja?.led3d],
+  );
+
   const [overrides, setOverrides] = useState<Partial<Selecao>>({});
   useEffect(() => {
     setOverrides({});
@@ -649,6 +667,9 @@ export default function GamerChassis3D({ tier }: { tier: TierType }) {
                   destaque={destaque}
                   mostrarNomes={mostrarNomes}
                   termico={termica}
+                  skinChassi={skinChassi}
+                  skinCabosCor={skinCabosCor}
+                  efeitoLedExtra={efeitoLedExtra}
                   arrastandoId={arrastandoId}
                   pertoDoSlot={pertoDoSlot}
                   slotCompativel={validacaoSlotAtual.ok}

@@ -1,211 +1,89 @@
 'use client';
 import { motion } from 'framer-motion';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { quantidadeEscolhida, useMontagem } from '@/lib/montagem';
 import { usePreferencia } from '@/lib/preferencias';
 
 interface CardCarrossel {
   href: string;
+  categoria: string;
   etiqueta: string;
   titulo: string;
   texto: string;
+  cta: string;
   imagem: string;
   imagemAlt: string;
-  /** Paleta orgânica inspirada nos cenários naturais da Vila da Folha (sem visual futurista) */
-  ceu: string;
-  montanhaFundo: string;
-  montanhaFrente: string;
-  nuvemCor: string;
-  folhaCor: string;
-  seloBg: string;
-  seloCor: string;
-  tipoCena: 'floresta' | 'por-do-sol' | 'montanhas' | 'bambu' | 'nuvens-douradas' | 'vila';
+  acento: 'laranja' | 'verde';
 }
 
 const CAMINHOS: CardCarrossel[] = [
   {
     href: '#gamer',
+    categoria: 'Visualizador 3D',
     etiqueta: '9 PCs Prontos · 3D',
-    titulo: 'PC Gamer & 3D',
-    texto: 'Setups de 1080p a 4K com gabinete 3D interativo e troca de LEDs.',
+    titulo: 'PC Gamer & Visualizador 3D',
+    texto: 'Compare setups de 1080p a 4K, troque cores de LED e skins no gabinete 3D interativo.',
+    cta: 'Explorar PCs Gamer',
     imagem: 'img/pecas/hero-pc-gamer.webp',
-    imagemAlt: 'Computador Gamer Konoha com iluminação laranja',
-    ceu: 'linear-gradient(180deg, #ffecd2 0%, #fcb69f 48%, #d96b38 100%)',
-    montanhaFundo: '#9e472a',
-    montanhaFrente: '#3a4f39',
-    nuvemCor: 'rgba(255, 250, 242, 0.85)',
-    folhaCor: '#ff7a29',
-    seloBg: 'rgba(255, 248, 240, 0.94)',
-    seloCor: '#9a2f05',
-    tipoCena: 'por-do-sol',
+    imagemAlt: 'Computador Gamer Konoha com iluminação laranja em estúdio',
+    acento: 'laranja',
   },
   {
     href: '#montar',
+    categoria: 'Montador Inteligente',
     etiqueta: '191 Peças Reais',
     titulo: 'Monte seu PC',
-    texto: 'Escolha peça por peça com compatibilidade automática e PDF de orçamento.',
+    texto: 'Selecione cada peça com validação automática de compatibilidade e envie o orçamento em PDF.',
+    cta: 'Abrir Montador',
     imagem: 'img/pecas/pc-studio-2.webp',
-    imagemAlt: 'PC intermediário montado sob medida',
-    ceu: 'linear-gradient(180deg, #dceefb 0%, #b8dfc8 55%, #6b9e78 100%)',
-    montanhaFundo: '#4e7c5b',
-    montanhaFrente: '#2c4c36',
-    nuvemCor: 'rgba(255, 255, 255, 0.88)',
-    folhaCor: '#e86a17',
-    seloBg: 'rgba(255, 252, 247, 0.94)',
-    seloCor: '#23472d',
-    tipoCena: 'floresta',
+    imagemAlt: 'Computador intermediário montado sob medida com peças compatíveis',
+    acento: 'laranja',
   },
   {
     href: '#aprendizado',
-    etiqueta: 'Mini-games & Apostila',
+    categoria: 'Plataforma Educacional',
+    etiqueta: '6 Módulos · Apostila',
     titulo: 'Central de Aprendizado',
-    texto: 'Operação Gabinete 2D, Estrada de Dados, Batalha de PCs, Circuit e Apostila T103.',
+    texto: 'Operação Gabinete 2D, Estrada de Dados, Batalha de PCs, Circuit, Loja K-Coins e Apostila T103.',
+    cta: 'Acessar Central',
     imagem: 'gabinete-2d-bg.jpg',
-    imagemAlt: 'Cenário do Mini-game Operação Gabinete 2D',
-    ceu: 'linear-gradient(180deg, #f6e7cb 0%, #e7c288 55%, #b87a44 100%)',
-    montanhaFundo: '#7d5233',
-    montanhaFrente: '#3f5a3a',
-    nuvemCor: 'rgba(255, 250, 238, 0.85)',
-    folhaCor: '#d9480f',
-    seloBg: 'rgba(255, 249, 240, 0.94)',
-    seloCor: '#7c2d12',
-    tipoCena: 'vila',
+    imagemAlt: 'Cenário interativo do mini-game Operação Gabinete 2D',
+    acento: 'verde',
   },
   {
     href: '#trabalho',
+    categoria: 'Estações Profissionais',
     etiqueta: '8 Estações · AutoCAD',
-    titulo: 'PC Trabalho & AutoCAD',
-    texto: 'Estações para programação, criação de conteúdo, AutoCAD 2D/3D e BIM.',
+    titulo: 'PC Trabalho & Engenharia',
+    texto: 'Máquinas dimensionadas para programação, edição, AutoCAD 2D/3D, Revit e fluxos BIM.',
+    cta: 'Ver Estações',
     imagem: 'img/pecas/pc-studio-3.webp',
     imagemAlt: 'Estação de trabalho profissional para AutoCAD e engenharia',
-    ceu: 'linear-gradient(180deg, #e2ece9 0%, #c5ded3 52%, #7ea18e 100%)',
-    montanhaFundo: '#4b6e5e',
-    montanhaFrente: '#283f35',
-    nuvemCor: 'rgba(255, 255, 255, 0.86)',
-    folhaCor: '#c2591a',
-    seloBg: 'rgba(255, 252, 248, 0.94)',
-    seloCor: '#1e3a2f',
-    tipoCena: 'bambu',
+    acento: 'laranja',
   },
   {
     href: '#quiz',
-    etiqueta: '12 Fases · XP & Patentes',
-    titulo: 'Quiz Ninja',
-    texto: 'Desafios de Organização de Computadores com patentes de Estudante a Hokage.',
+    categoria: 'Gamificação',
+    etiqueta: '12 Fases · XP & Ranking',
+    titulo: 'Quiz Ninja de Hardware',
+    texto: 'Teste seus conhecimentos em Organização de Computadores, ganhe XP e suba no Ranking da Turma.',
+    cta: 'Iniciar Quiz',
     imagem: 'img/pecas/pc-studio-1.webp',
-    imagemAlt: 'Computador de entrada usado nos desafios do Quiz Ninja',
-    ceu: 'linear-gradient(180deg, #fde6c4 0%, #f5b971 52%, #c96a34 100%)',
-    montanhaFundo: '#8c4322',
-    montanhaFrente: '#4a3525',
-    nuvemCor: 'rgba(255, 248, 236, 0.86)',
-    folhaCor: '#f97316',
-    seloBg: 'rgba(255, 248, 238, 0.94)',
-    seloCor: '#8a3208',
-    tipoCena: 'nuvens-douradas',
+    imagemAlt: 'Computador de estudo para desafios de Organização de Computadores',
+    acento: 'verde',
   },
   {
     href: '#equipe',
+    categoria: 'Institucional',
     etiqueta: 'UniLins · Eng. Software',
     titulo: 'Sobre o Projeto',
-    texto: 'Conheça os integrantes, a orientação da Prof.ª Gil Fortunato e a arquitetura.',
+    texto: 'Conheça os integrantes, a orientação da Prof.ª Gil Fortunato e a arquitetura do Konoha Hardware.',
+    cta: 'Conhecer Equipe',
     imagem: 'img/pecas/pc-studio-2.webp',
-    imagemAlt: 'Projeto acadêmico Konoha Hardware da UniLins',
-    ceu: 'linear-gradient(180deg, #e9efe6 0%, #c8d8be 55%, #7c9a6d 100%)',
-    montanhaFundo: '#4f6b46',
-    montanhaFrente: '#2f4529',
-    nuvemCor: 'rgba(255, 253, 248, 0.88)',
-    folhaCor: '#d95d1e',
-    seloBg: 'rgba(255, 252, 246, 0.94)',
-    seloCor: '#284023',
-    tipoCena: 'montanhas',
+    imagemAlt: 'Projeto acadêmico Konoha Hardware desenvolvido na UniLins',
+    acento: 'verde',
   },
 ];
-
-/** Cenário natural estilizado inspirado na Vila da Folha (nuvens, montanhas, pinheiros/bambu e folhas ao vento) */
-function CenarioNarutoNatureza({ card }: { card: CardCarrossel }) {
-  return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" style={{ background: card.ceu }} aria-hidden>
-      {/* Sol suave ao fundo */}
-      <div
-        className="absolute right-7 top-6 h-16 w-16 rounded-full opacity-70 blur-[1px] transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:scale-110"
-        style={{
-          background:
-            card.tipoCena === 'por-do-sol' || card.tipoCena === 'nuvens-douradas'
-              ? 'radial-gradient(circle, #fff7e6 0%, #ffd28a 65%, transparent 100%)'
-              : 'radial-gradient(circle, #ffffff 0%, #fff4db 65%, transparent 100%)',
-        }}
-      />
-
-      {/* Nuvenzinhas estilizadas com leve paralaxe no hover */}
-      <svg
-        viewBox="0 0 320 120"
-        className="absolute left-0 top-3 w-full transition-transform duration-700 ease-out group-hover:translate-x-2.5"
-        fill="none"
-      >
-        <g fill={card.nuvemCor}>
-          <path d="M26 42c0-8 7-14 16-14 4-9 14-14 25-12 10 1 18 8 20 17 8 1 14 6 14 13 0 8-7 13-16 13H41c-9 0-15-6-15-17Z" />
-          <path d="M188 30c0-6 5-11 12-11 3-7 11-11 20-9 8 1 14 6 15 13 6 1 11 5 11 10 0 6-5 10-12 10h-34c-7 0-12-5-12-13Z" />
-          <path d="M108 66c0-5 4-9 10-9 3-5 9-8 16-7 6 1 11 5 12 10 5 1 9 4 9 8 0 5-4 8-10 8h-27c-6 0-10-4-10-10Z" opacity="0.72" />
-        </g>
-      </svg>
-
-      {/* Folhas de Konoha flutuando ao vento */}
-      <svg
-        viewBox="0 0 320 260"
-        className="absolute inset-0 h-full w-full transition-transform duration-700 ease-out group-hover:-translate-y-2 group-hover:translate-x-1.5"
-        fill="none"
-      >
-        <g fill={card.folhaCor} opacity="0.75">
-          <path d="M44 96c8-6 18-4 20 2-7 7-15 8-20-2Z" transform="rotate(-18 44 96)" />
-          <path d="M256 74c7-5 16-3 18 2-6 6-13 7-18-2Z" transform="rotate(24 256 74)" />
-          <path d="M272 152c6-5 14-3 16 2-5 5-12 6-16-2Z" transform="rotate(-32 272 152)" />
-          <path d="M36 178c6-4 13-2 15 2-5 5-11 5-15-2Z" transform="rotate(14 36 178)" />
-        </g>
-      </svg>
-
-      {/* Silhueta orgânica de montanhas / floresta / telhados tradicionais da Vila da Folha */}
-      <svg viewBox="0 0 320 190" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-[56%] w-full">
-        {/* Camada distante de montanhas */}
-        <path
-          d="M0 95 Q55 48 112 76 T235 64 Q282 48 320 82 L320 190 L0 190 Z"
-          fill={card.montanhaFundo}
-          opacity="0.58"
-        />
-        {/* Detalhe sutil de árvores / bambus / telhados */}
-        {card.tipoCena === 'bambu' ? (
-          <g stroke={card.montanhaFrente} strokeWidth="4" opacity="0.38">
-            <line x1="28" y1="35" x2="24" y2="190" />
-            <line x1="42" y1="52" x2="40" y2="190" />
-            <line x1="282" y1="30" x2="286" y2="190" />
-            <line x1="296" y1="48" x2="300" y2="190" />
-          </g>
-        ) : card.tipoCena === 'vila' ? (
-          <g fill={card.montanhaFrente} opacity="0.45">
-            <path d="M18 112 L42 96 L66 112 Z" />
-            <rect x="26" y="112" width="32" height="24" />
-            <path d="M248 108 L276 90 L304 108 Z" />
-            <rect x="256" y="108" width="40" height="28" />
-          </g>
-        ) : null}
-        {/* Camada frontal da mata da Folha */}
-        <path
-          d="M0 124 Q45 96 95 118 T215 112 Q272 95 320 120 L320 190 L0 190 Z"
-          fill={card.montanhaFrente}
-          opacity="0.88"
-        />
-        {/* Gradiente suave de leitura na base */}
-        <defs>
-          <linearGradient id={`fade-${card.href.slice(1)}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#14110f" stopOpacity="0" />
-            <stop offset="55%" stopColor="#14110f" stopOpacity="0.62" />
-            <stop offset="100%" stopColor="#14110f" stopOpacity="0.92" />
-          </linearGradient>
-        </defs>
-        <rect x="0" y="75" width="320" height="115" fill={`url(#fade-${card.href.slice(1)})`} />
-      </svg>
-    </div>
-  );
-}
 
 function diferencaCircular(indice: number, ativo: number, total: number): number {
   let diff = indice - ativo;
@@ -220,91 +98,215 @@ export default function Inicio() {
   const reduzirAnimacoes = usePreferencia('reduzirAnimacoes');
 
   const [ativo, setAtivo] = useState(0);
-  const [pausado, setPausado] = useState(false);
-  const touchStartX = useRef<number | null>(null);
+  const [larguraPalco, setLarguraPalco] = useState(1200);
+  const palcoRef = useRef<HTMLDivElement>(null);
+  const secaoRef = useRef<HTMLElement>(null);
+  const arrasteInicioX = useRef<number | null>(null);
+  const arrastouRef = useRef(false);
 
   const avancar = useCallback((delta: number) => {
     setAtivo((atual) => (atual + delta + CAMINHOS.length) % CAMINHOS.length);
   }, []);
 
-  // Rotação automática suave (pausa no hover/foco ou com "Reduzir animações")
+  // Medição precisa da largura útil do palco para garantir 0% de corte lateral em qualquer tela
   useEffect(() => {
-    if (pausado || reduzirAnimacoes) return;
-    const id = window.setInterval(() => {
-      setAtivo((atual) => (atual + 1) % CAMINHOS.length);
-    }, 5500);
-    return () => window.clearInterval(id);
-  }, [pausado, reduzirAnimacoes]);
+    const el = palcoRef.current;
+    if (!el) return;
+    const atualizar = () => {
+      const w = el.getBoundingClientRect().width;
+      if (w > 0) setLarguraPalco(Math.round(w));
+    };
+    atualizar();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', atualizar);
+      return () => window.removeEventListener('resize', atualizar);
+    }
+    const ro = new ResizeObserver(atualizar);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // Navegação por teclado (setas esquerda/direita) sem interferir em campos de texto
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const alvo = e.target as HTMLElement | null;
+      if (alvo && (alvo.tagName === 'INPUT' || alvo.tagName === 'TEXTAREA' || alvo.tagName === 'SELECT' || alvo.isContentEditable)) {
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        avancar(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        avancar(-1);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [avancar]);
+
+  // Geometria responsiva calculada matematicamente para nunca cortar as extremidades
+  const geometria = useMemo(() => {
+    const w = larguraPalco;
+
+    // Mobile (< 640px): 1 card protagonista centralizado, sem cortes laterais
+    if (w < 640) {
+      const cardW = Math.max(268, Math.min(344, w - 16));
+      return {
+        modoMobile: true,
+        cardW,
+        cardH: 416,
+        palcoH: 438,
+        maxDiffVisivel: 0,
+        offset1: 0,
+        escalaLateral: 0.85,
+        rotacaoLateral: 0,
+      };
+    }
+
+    // Tablet e Desktop (>= 640px): 3 cards equilibrados (central protagonista + 2 laterais recuados)
+    const margemSetas = w >= 1024 ? 64 : 52;
+    const meiaLarguraUtil = w / 2 - margemSetas;
+
+    const cardW =
+      w >= 1320
+        ? 430
+        : w >= 1100
+          ? 395
+          : w >= 880
+            ? 352
+            : 316;
+
+    const escalaLateral = w >= 1100 ? 0.84 : w >= 880 ? 0.82 : 0.78;
+    const larguraLateralEfetiva = cardW * escalaLateral;
+
+    // Garante matematicamente que offset1 + larguraLateralEfetiva / 2 <= meiaLarguraUtil
+    const maxOffsetSeguro = Math.max(0, Math.floor(meiaLarguraUtil - larguraLateralEfetiva / 2 - 4));
+    const offsetIdeal = Math.round(cardW * 0.94);
+    const offset1 = Math.min(offsetIdeal, maxOffsetSeguro);
+
+    return {
+      modoMobile: false,
+      cardW,
+      cardH: w >= 1100 ? 452 : 428,
+      palcoH: w >= 1100 ? 496 : 466,
+      maxDiffVisivel: 1,
+      offset1,
+      escalaLateral,
+      rotacaoLateral: w >= 1024 ? 9 : 6,
+    };
+  }, [larguraPalco]);
+
+  const iniciarArraste = (clientX: number) => {
+    arrasteInicioX.current = clientX;
+    arrastouRef.current = false;
+  };
+
+  const finalizarArraste = (clientX: number) => {
+    if (arrasteInicioX.current === null) return;
+    const delta = clientX - arrasteInicioX.current;
+    arrasteInicioX.current = null;
+    if (Math.abs(delta) > 42) {
+      arrastouRef.current = true;
+      avancar(delta < 0 ? 1 : -1);
+      window.setTimeout(() => {
+        arrastouRef.current = false;
+      }, 120);
+    }
+  };
 
   return (
-    <div className="gutter tela">
-      <div className="mx-auto max-w-[1320px]">
-        {/* CARROSSEL 3D CURVO PANORÂMICO COM CENÁRIOS NATURAIS DE KONOHA E LEVITAÇÃO DOS PCS */}
+    <div className="gutter tela overflow-x-clip">
+      <div className="mx-auto w-full max-w-[1440px]">
         <section
-          className="pt-2"
+          ref={secaoRef}
+          className="pt-1 sm:pt-3"
           aria-labelledby="titulo-caminhos"
           aria-roledescription="carrossel"
-          onMouseEnter={() => setPausado(true)}
-          onMouseLeave={() => setPausado(false)}
-          onFocusCapture={() => setPausado(true)}
-          onBlurCapture={() => setPausado(false)}
         >
-          <div className="text-center">
-            <span className="eyebrow">Vila da Folha · Konoha Hardware</span>
-            <h1 id="titulo-caminhos" className="display mt-2 text-[clamp(1.75rem,4vw,2.75rem)] font-[800] leading-[1.05] text-[var(--fg)]">
+          {/* Cabeçalho limpo e focado */}
+          <div className="mx-auto max-w-[780px] text-center">
+            <span className="eyebrow">Konoha Hardware · Plataforma de Arquitetura e Montagem</span>
+            <h1
+              id="titulo-caminhos"
+              className="display mt-2 text-[clamp(1.85rem,3.8vw,2.9rem)] font-[800] leading-[1.06] tracking-[-0.025em] text-[var(--fg)]"
+            >
               Explore o <span className="text-gradient">Konoha Hardware</span>
             </h1>
-            <p className="mx-auto mt-2.5 max-w-[56ch] text-[0.95rem] leading-relaxed text-[var(--fg2)]">
-              Passe o mouse sobre os cards para ver os PCs em destaque ou navegue pelo carrossel curvo para escolher sua jornada.
+            <p className="mx-auto mt-2.5 max-w-[58ch] text-[0.95rem] leading-relaxed text-[var(--fg2)]">
+              Compare PCs prontos em 3D, monte sua configuração com compatibilidade real e aprenda Organização de Computadores na prática.
             </p>
           </div>
 
+          {/* Palco do Carrossel — largura total responsiva, zero corte lateral */}
           <div
-            className="relative mt-6 flex h-[430px] items-center justify-center overflow-hidden sm:h-[470px]"
-            style={{ perspective: '950px', perspectiveOrigin: '50% 50%' }}
-            onTouchStart={(e) => {
-              touchStartX.current = e.touches[0]?.clientX ?? null;
+            ref={palcoRef}
+            className="relative mt-6 flex w-full select-none items-center justify-center sm:mt-8"
+            style={{
+              height: `${geometria.palcoH}px`,
+              perspective: '1200px',
+              perspectiveOrigin: '50% 50%',
             }}
-            onTouchEnd={(e) => {
-              if (touchStartX.current === null) return;
-              const fim = e.changedTouches[0]?.clientX ?? touchStartX.current;
-              const delta = fim - touchStartX.current;
-              if (Math.abs(delta) > 40) avancar(delta < 0 ? 1 : -1);
-              touchStartX.current = null;
+            onPointerDown={(e) => {
+              if (e.pointerType === 'mouse' && e.button !== 0) return;
+              iniciarArraste(e.clientX);
+            }}
+            onPointerUp={(e) => finalizarArraste(e.clientX)}
+            onPointerCancel={() => {
+              arrasteInicioX.current = null;
             }}
           >
-            {/* Setas circulares nas laterais */}
-            <button
-              type="button"
-              onClick={() => avancar(-1)}
-              aria-label="Card anterior"
-              className="absolute left-2 top-1/2 z-40 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-[1.5px] border-[#111] bg-white/95 text-lg font-bold text-[#111] shadow-[3px_3px_0_var(--violet)] transition-transform hover:scale-105 active:scale-95 sm:left-4"
-            >
-              <span aria-hidden>‹</span>
-            </button>
+            {/* Setas laterais em desktop/tablet */}
+            {!geometria.modoMobile && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => avancar(-1)}
+                  aria-label="Card anterior"
+                  className="absolute left-0 top-1/2 z-40 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-[rgba(17,17,17,0.16)] bg-white/95 text-[#111] shadow-[0_8px_24px_rgba(17,17,17,0.12)] backdrop-blur-sm transition-all duration-200 hover:scale-105 hover:border-[#ff6a13] hover:text-[#9a2f05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6a13] active:scale-95"
+                >
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                </button>
 
-            <button
-              type="button"
-              onClick={() => avancar(1)}
-              aria-label="Próximo card"
-              className="absolute right-2 top-1/2 z-40 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-[1.5px] border-[#111] bg-white/95 text-lg font-bold text-[#111] shadow-[3px_3px_0_var(--violet)] transition-transform hover:scale-105 active:scale-95 sm:right-4"
-            >
-              <span aria-hidden>›</span>
-            </button>
+                <button
+                  type="button"
+                  onClick={() => avancar(1)}
+                  aria-label="Próximo card"
+                  className="absolute right-0 top-1/2 z-40 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-[rgba(17,17,17,0.16)] bg-white/95 text-[#111] shadow-[0_8px_24px_rgba(17,17,17,0.12)] backdrop-blur-sm transition-all duration-200 hover:scale-105 hover:border-[#ff6a13] hover:text-[#9a2f05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6a13] active:scale-95"
+                >
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+              </>
+            )}
 
-            {/* Cards posicionados em arco cilíndrico côncavo (carrossel 3D curvo) */}
+            {/* Renderização dos cards */}
             {CAMINHOS.map((card, idx) => {
               const diff = diferencaCircular(idx, ativo, CAMINHOS.length);
               const absDiff = Math.abs(diff);
-              const visivel = absDiff <= 2;
+              const visivel = absDiff <= geometria.maxDiffVisivel;
               const ehCentro = diff === 0;
 
-              // Geometria de cilindro côncavo: laterais curvam para dentro envolvendo o espectador
-              const anguloDeg = diff * -24;
-              const translateX = diff === 0 ? 0 : diff === 1 ? 285 : diff === -1 ? -285 : diff > 1 ? 540 : -540;
-              const translateZ = ehCentro ? -110 : absDiff === 1 ? -65 : 28;
-              const opacity = !visivel ? 0 : ehCentro ? 1 : absDiff === 1 ? 0.94 : 0.78;
-              const zIndex = ehCentro ? 30 : absDiff === 1 ? 20 : 10;
+              const translateX = ehCentro
+                ? 0
+                : visivel
+                  ? diff > 0
+                    ? geometria.offset1
+                    : -geometria.offset1
+                  : diff > 0
+                    ? geometria.offset1 * 1.12
+                    : -geometria.offset1 * 1.12;
+
+              const scale = ehCentro ? 1 : visivel ? geometria.escalaLateral : 0.72;
+              const rotateY = ehCentro ? 0 : visivel ? (diff > 0 ? -geometria.rotacaoLateral : geometria.rotacaoLateral) : 0;
+              const translateY = ehCentro ? 0 : 10;
+              const opacity = !visivel ? 0 : ehCentro ? 1 : 0.82;
+              const zIndex = ehCentro ? 30 : visivel ? 20 : 5;
+
+              const corPonto = card.acento === 'verde' ? 'bg-emerald-400' : 'bg-[#ff6a13]';
 
               return (
                 <motion.div
@@ -312,21 +314,32 @@ export default function Inicio() {
                   initial={false}
                   animate={{
                     x: translateX,
-                    z: translateZ,
-                    rotateY: anguloDeg,
+                    y: translateY,
+                    scale,
+                    rotateY,
                     opacity,
                   }}
                   transition={
                     reduzirAnimacoes
                       ? { duration: 0.01 }
-                      : { type: 'spring', stiffness: 240, damping: 28, mass: 0.95 }
+                      : { type: 'spring', stiffness: 250, damping: 29, mass: 0.9 }
                   }
-                  style={{ zIndex, transformStyle: 'preserve-3d' }}
-                  className={`absolute w-[258px] sm:w-[280px] ${!visivel ? 'pointer-events-none' : ''}`}
+                  style={{
+                    zIndex,
+                    width: `${geometria.cardW}px`,
+                    height: `${geometria.cardH}px`,
+                    transformStyle: 'preserve-3d',
+                  }}
+                  className={`absolute ${!visivel ? 'pointer-events-none' : ''}`}
                 >
                   <a
                     href={card.href}
+                    draggable={false}
                     onClick={(e) => {
+                      if (arrastouRef.current) {
+                        e.preventDefault();
+                        return;
+                      }
                       if (!ehCentro) {
                         e.preventDefault();
                         setAtivo(idx);
@@ -334,61 +347,82 @@ export default function Inicio() {
                     }}
                     tabIndex={visivel ? 0 : -1}
                     aria-current={ehCentro ? 'true' : undefined}
-                    className={`group relative block h-[385px] overflow-hidden rounded-[22px] border-2 transition-shadow duration-300 sm:h-[415px] ${
+                    className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[24px] bg-[#12151c] text-white transition-all duration-300 ${
                       ehCentro
-                        ? 'border-[#111] shadow-[0_24px_48px_-16px_rgba(17,17,17,0.45),6px_6px_0_var(--violet)]'
-                        : 'border-[rgba(17,17,17,0.35)] shadow-xl'
+                        ? 'border-2 border-[#ff6a13]/85 shadow-[0_28px_60px_-18px_rgba(17,17,17,0.52),0_0_0_1px_rgba(255,106,19,0.22)] hover:-translate-y-1.5 hover:shadow-[0_34px_68px_-16px_rgba(17,17,17,0.58),0_0_24px_rgba(255,106,19,0.18)]'
+                        : 'border border-white/15 shadow-[0_18px_36px_-14px_rgba(17,17,17,0.35)] hover:opacity-100 hover:border-white/35'
                     }`}
                   >
-                    {/* Fundo orgânico de natureza estilo Naruto (Vila da Folha) */}
-                    <CenarioNarutoNatureza card={card} />
+                    {/* Área visual de alta definição com enquadramento inteligente */}
+                    <div className="relative h-[54%] w-full shrink-0 overflow-hidden bg-[#0b0e14]">
+                      <img
+                        src={card.imagem}
+                        alt={card.imagemAlt}
+                        draggable={false}
+                        className={`h-full w-full object-cover object-center transition-transform duration-500 ease-out ${
+                          ehCentro
+                            ? 'brightness-[1.03] contrast-[1.03] group-hover:scale-[1.05]'
+                            : 'brightness-[0.84] saturate-[0.88] group-hover:brightness-95'
+                        }`}
+                      />
+                      {/* Gradiente discreto integrando imagem ao corpo escuro do card */}
+                      <div
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#12151c] via-[#12151c]/20 to-black/35"
+                        aria-hidden
+                      />
 
-                    {/* Conteúdo sobre o cenário */}
-                    <div className="relative z-10 flex h-full flex-col justify-between p-4 sm:p-5">
-                      {/* Selo superior */}
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className="mono inline-flex items-center gap-1.5 rounded-full border border-[rgba(17,17,17,0.14)] px-3 py-1 text-[0.68rem] font-extrabold uppercase tracking-wider shadow-xs"
-                          style={{ background: card.seloBg, color: card.seloCor }}
-                        >
-                          <span aria-hidden>🍃</span>
+                      {/* Barra superior: categoria + contador */}
+                      <div className="absolute inset-x-4 top-3.5 flex items-center justify-between gap-2">
+                        <span className="mono inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#11141b]/80 px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.08em] text-white backdrop-blur-md">
+                          <span className={`h-1.5 w-1.5 rounded-full ${corPonto}`} aria-hidden />
                           {card.etiqueta}
                         </span>
+                        <span className="mono rounded-full border border-white/15 bg-[#11141b]/75 px-2.5 py-1 text-[0.66rem] font-bold text-white/80 backdrop-blur-md">
+                          0{idx + 1}/0{CAMINHOS.length}
+                        </span>
                       </div>
+                    </div>
 
-                      {/* PC / Cenário do game que LEVITA suavemente ao passar o mouse */}
-                      <div className="relative my-auto flex flex-col items-center justify-center py-2">
-                        <div className="relative w-[172px] transition-all duration-500 ease-out group-hover:-translate-y-4 group-hover:scale-[1.06] sm:w-[190px]">
-                          <img
-                            src={card.imagem}
-                            alt={card.imagemAlt}
-                            className="aspect-square w-full rounded-[20px] border-2 border-white/85 object-cover shadow-[0_14px_26px_rgba(0,0,0,0.38)] transition-shadow duration-500 group-hover:shadow-[0_26px_38px_rgba(0,0,0,0.48)]"
-                          />
-                        </div>
-                        {/* Sombra no chão que suaviza e encolhe quando o PC levita */}
-                        <div
-                          className="mt-2.5 h-3 w-32 rounded-full bg-black/45 blur-[5px] transition-all duration-500 ease-out group-hover:w-24 group-hover:bg-black/30 group-hover:blur-[8px]"
-                          aria-hidden
-                        />
-                      </div>
-
-                      {/* Título, descrição e chamada na base escura legível */}
-                      <div className="text-white">
-                        <h2 className="display text-[1.1rem] font-[800] leading-tight text-white drop-shadow-xs">
+                    {/* Corpo editorial do card */}
+                    <div className="relative flex flex-1 flex-col justify-between p-5 sm:p-6">
+                      <div>
+                        <span
+                          className={`mono block text-[0.68rem] font-bold uppercase tracking-[0.14em] ${
+                            card.acento === 'verde' ? 'text-emerald-400' : 'text-[#ff8a3d]'
+                          }`}
+                        >
+                          {card.categoria}
+                        </span>
+                        <h2 className="display mt-1.5 text-[1.22rem] font-[800] leading-tight tracking-[-0.015em] text-white sm:text-[1.32rem]">
                           {card.titulo}
                         </h2>
-                        <p className="mt-1.5 line-clamp-2 text-[0.82rem] leading-snug text-amber-50/90">
+                        <p className="mt-2 line-clamp-2 text-[0.86rem] leading-relaxed text-slate-300">
                           {card.texto}
                         </p>
-                        <div className="mt-3 flex items-center justify-between">
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ff6a13] px-3.5 py-1.5 text-[0.76rem] font-extrabold text-[#111] shadow-xs transition-transform duration-300 group-hover:translate-x-1">
-                            <span>{ehCentro ? 'Explorar aba' : 'Centralizar'}</span>
-                            <span aria-hidden>→</span>
+                      </div>
+
+                      {/* Ação integrada */}
+                      <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3.5">
+                        <span
+                          className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-[0.8rem] font-extrabold transition-all duration-200 ${
+                            ehCentro
+                              ? 'bg-[#ff6a13] text-[#111] shadow-[0_6px_18px_rgba(255,106,19,0.32)] group-hover:bg-[#ff7f33]'
+                              : 'border border-white/20 bg-white/10 text-white group-hover:bg-white/20'
+                          }`}
+                        >
+                          <span>{ehCentro ? card.cta : 'Visualizar card'}</span>
+                          <span
+                            aria-hidden
+                            className="transition-transform duration-200 group-hover:translate-x-0.5"
+                          >
+                            →
                           </span>
-                          <span className="mono text-[0.68rem] font-bold text-amber-100/80">
-                            {idx + 1}/{CAMINHOS.length}
+                        </span>
+                        {ehCentro && (
+                          <span className="mono hidden text-[0.68rem] font-semibold uppercase tracking-wider text-slate-400 sm:inline">
+                            Em destaque
                           </span>
-                        </div>
+                        )}
                       </div>
                     </div>
                   </a>
@@ -397,27 +431,67 @@ export default function Inicio() {
             })}
           </div>
 
-          {/* Indicadores clicáveis + atalhos rápidos */}
-          <div className="mt-3 flex items-center justify-center gap-2" role="tablist" aria-label="Navegar entre os cards do carrossel">
-            {CAMINHOS.map((c, idx) => {
-              const isAtivo = idx === ativo;
-              return (
-                <button
-                  key={c.href}
-                  type="button"
-                  role="tab"
-                  aria-selected={isAtivo}
-                  aria-label={`Destacar ${c.titulo}`}
-                  onClick={() => setAtivo(idx)}
-                  className={`h-2.5 rounded-full transition-all ${
-                    isAtivo ? 'w-8 bg-[var(--violet)]' : 'w-2.5 bg-[rgba(17,17,17,0.22)] hover:bg-[var(--fg2)]'
-                  }`}
-                />
-              );
-            })}
+          {/* Controles inferiores: setas (no mobile) + indicadores animados */}
+          <div className="mt-4 flex items-center justify-center gap-3">
+            {geometria.modoMobile && (
+              <button
+                type="button"
+                onClick={() => avancar(-1)}
+                aria-label="Card anterior"
+                className="grid h-9 w-9 place-items-center rounded-full border border-[rgba(17,17,17,0.16)] bg-white text-[#111] shadow-xs transition-colors hover:border-[#ff6a13] hover:text-[#9a2f05]"
+              >
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+            )}
+
+            <div
+              className="flex items-center justify-center gap-2 rounded-full border border-[var(--line)] bg-white/90 px-3.5 py-2 shadow-xs"
+              role="tablist"
+              aria-label="Navegar entre os cards do carrossel"
+            >
+              {CAMINHOS.map((c, idx) => {
+                const isAtivo = idx === ativo;
+                return (
+                  <button
+                    key={c.href}
+                    type="button"
+                    role="tab"
+                    aria-selected={isAtivo}
+                    aria-label={`Destacar ${c.titulo}`}
+                    onClick={() => setAtivo(idx)}
+                    className={`h-2.5 rounded-full transition-all duration-300 ${
+                      isAtivo
+                        ? 'w-9 bg-[#ff6a13] shadow-[0_0_10px_rgba(255,106,19,0.45)]'
+                        : 'w-2.5 bg-[rgba(17,17,17,0.2)] hover:bg-[rgba(17,17,17,0.42)]'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+
+            {geometria.modoMobile && (
+              <button
+                type="button"
+                onClick={() => avancar(1)}
+                aria-label="Próximo card"
+                className="grid h-9 w-9 place-items-center rounded-full border border-[rgba(17,17,17,0.16)] bg-white text-[#111] shadow-xs transition-colors hover:border-[#ff6a13] hover:text-[#9a2f05]"
+              >
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            )}
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <p className="mt-2.5 text-center text-[0.76rem] text-[var(--muted)]">
+            Use as setas, arraste ou navegue com as teclas <kbd className="mono rounded border border-[var(--line)] bg-white px-1.5 py-0.5 text-[0.7rem] text-[var(--fg)]">←</kbd>{' '}
+            <kbd className="mono rounded border border-[var(--line)] bg-white px-1.5 py-0.5 text-[0.7rem] text-[var(--fg)]">→</kbd> do teclado.
+          </p>
+
+          {/* Ações rápidas preservadas */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <a href="#montar" className="btn btn-primario">
               {qtd > 0 ? `Continuar minha montagem (${qtd}/8)` : 'Montar meu PC'} <span aria-hidden>→</span>
             </a>

@@ -799,6 +799,9 @@ export type PropsModelo = {
   mostrarNomes: boolean;
   /** câmera térmica ligada: o vidro some para não cobrir o interior */
   termico?: boolean;
+  skinChassi?: { corPrimaria?: string; corSecundaria?: string; metalness?: number; roughness?: number };
+  skinCabosCor?: string;
+  efeitoLedExtra?: 'aurora' | 'chakra-turbo';
   arrastandoId: PecaId | null;
   pertoDoSlot: boolean;
   slotCompativel: boolean;
@@ -821,6 +824,9 @@ export function ModeloGabinete(props: PropsModelo) {
     efeitoLed,
     brilho,
     reduzir,
+    skinChassi,
+    skinCabosCor,
+    efeitoLedExtra,
     arrastandoId,
     pertoDoSlot,
     slotCompativel,
@@ -952,11 +958,38 @@ export function ModeloGabinete(props: PropsModelo) {
     return () => lista.forEach((x) => x.dispose());
   }, [m]);
 
+  // Aplica skins desbloqueadas na Loja de K-Coins (chassi e cabos sleeved)
+  useEffect(() => {
+    m.chassi.color.set(skinChassi?.corPrimaria || '#f2f4f6');
+    m.chassi.metalness = skinChassi?.metalness ?? 0.05;
+    m.chassi.roughness = skinChassi?.roughness ?? 0.5;
+    m.chassi.needsUpdate = true;
+
+    m.chassiInterno.color.set(skinChassi?.corSecundaria || '#e6eaee');
+    m.chassiInterno.metalness = skinChassi?.metalness ?? 0.05;
+    m.chassiInterno.roughness = Math.min(1, (skinChassi?.roughness ?? 0.5) + 0.08);
+    m.chassiInterno.needsUpdate = true;
+  }, [m, skinChassi]);
+
+  useEffect(() => {
+    m.caboSleeve.color.set(skinCabosCor || '#1d2128');
+    m.caboSleeve.needsUpdate = true;
+  }, [m, skinCabosCor]);
+
   // LEDs: cor, efeito, brilho e liga/desliga suave
   useFrame(({ clock }, dt) => {
     const t = clock.getElapsedTime();
-    if (isRainbow) corDinamica.current.setHSL((t * 0.15) % 1, 1, 0.55);
-    else corDinamica.current.set(corLedHex);
+    if (efeitoLedExtra === 'aurora' && !reduzir) {
+      const h = 0.44 + 0.34 * (0.5 + 0.5 * Math.sin(t * 0.85));
+      corDinamica.current.setHSL(h, 0.92, 0.55);
+    } else if (efeitoLedExtra === 'chakra-turbo' && !reduzir) {
+      const h = 0.04 + 0.09 * (0.5 + 0.5 * Math.sin(t * 3.2));
+      corDinamica.current.setHSL(h, 1, 0.52);
+    } else if (isRainbow) {
+      corDinamica.current.setHSL((t * 0.15) % 1, 1, 0.55);
+    } else {
+      corDinamica.current.set(corLedHex);
+    }
 
     const alvo = ledLigado ? 1 : 0;
     nivelLed.current = reduzir ? alvo : THREE.MathUtils.damp(nivelLed.current, alvo, 7, Math.min(dt, 0.1));
