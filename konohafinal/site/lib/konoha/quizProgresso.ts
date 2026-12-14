@@ -1,6 +1,7 @@
 'use client';
 import { useMemo, useSyncExternalStore } from 'react';
 import { definirPreferencia, lerPreferencia } from '@/lib/preferencias';
+import { aplicarPrivilegiosAdmin, ehEmailAdmin } from '@/lib/konoha/admin';
 import type { CategoriaLojaKcoins, EquipadosLoja } from '@/lib/konoha/lojaKcoins';
 
 export type PatenteNinja =
@@ -381,7 +382,7 @@ export function obterProgressoUsuario(email?: string | null): PerfilProgressoQui
     return cachePerfil[chave];
   }
   if (typeof window === 'undefined') {
-    const vazio = criarPerfilVazio(email || 'visitante');
+    const vazio = aplicarPrivilegiosAdmin(criarPerfilVazio(email || 'visitante'));
     cachePerfil[chave] = vazio;
     return vazio;
   }
@@ -389,14 +390,14 @@ export function obterProgressoUsuario(email?: string | null): PerfilProgressoQui
     const dados = localStorage.getItem(chave);
     if (dados) {
       const parsed = JSON.parse(dados);
-      const normalizado = normalizarPerfilSalvo(parsed, email || 'visitante');
+      const normalizado = aplicarPrivilegiosAdmin(normalizarPerfilSalvo(parsed, email || 'visitante'));
       cachePerfil[chave] = normalizado;
       return normalizado;
     }
   } catch {
     /* fallback se houver falha de leitura */
   }
-  const novoVazio = criarPerfilVazio(email || 'visitante');
+  const novoVazio = aplicarPrivilegiosAdmin(criarPerfilVazio(email || 'visitante'));
   cachePerfil[chave] = novoVazio;
   return novoVazio;
 }
@@ -851,7 +852,7 @@ export async function sincronizarProgressoNuvem(email: string): Promise<void> {
       ),
     };
 
-    const combinado: PerfilProgressoQuiz = {
+    const combinadoBruto: PerfilProgressoQuiz = {
       ...local,
       ...(nuvem || {}),
       email: emailLimpo,
@@ -873,6 +874,8 @@ export async function sincronizarProgressoNuvem(email: string): Promise<void> {
       historico: historicoCombinado,
     };
 
+    const combinado = aplicarPrivilegiosAdmin(combinadoBruto);
+
     const chave = obterChaveStorage(emailLimpo);
     try {
       localStorage.setItem(chave, JSON.stringify(combinado));
@@ -883,13 +886,14 @@ export async function sincronizarProgressoNuvem(email: string): Promise<void> {
     emitirMudanca();
 
     const nuvemConqCount = Object.keys(nuvem?.conquistasJogo || {}).length;
-    const combConqCount = Object.keys(conquistasCombinadas).length;
+    const combConqCount = Object.keys(combinado.conquistasJogo || {}).length;
     if (
       !nuvem ||
+      ehEmailAdmin(emailLimpo) ||
       combConqCount > nuvemConqCount ||
-      totalXp > (nuvem.totalXp || 0) ||
-      kcoins > (nuvem.kcoins || 0) ||
-      itensLojaCombinados.length > (nuvem.itensLoja?.length || 0) ||
+      combinado.totalXp > (nuvem.totalXp || 0) ||
+      combinado.kcoins > (nuvem.kcoins || 0) ||
+      (combinado.itensLoja?.length || 0) > (nuvem.itensLoja?.length || 0) ||
       historicoCombinado.length > (nuvem.historico?.length || 0)
     ) {
       enviarProgressoParaNuvem(combinado);

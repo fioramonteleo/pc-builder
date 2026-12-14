@@ -14,6 +14,7 @@ interface ItemRanking {
   conquistas: number;
   totalJogos: number;
   ehVoce: boolean;
+  ehAdmin?: boolean;
 }
 
 interface RespostaRanking {
@@ -156,10 +157,15 @@ export default function RankingTurma() {
                             {item.nome.slice(0, 1).toUpperCase()}
                           </span>
                         )}
-                        <span className="font-bold text-[var(--fg)]">
-                          {item.nome}
+                        <span className="inline-flex flex-wrap items-center gap-1.5 font-bold text-[var(--fg)]">
+                          <span>{item.nome}</span>
+                          {item.ehAdmin && (
+                            <span className="mono rounded-full border border-amber-500/50 bg-[#111] px-2 py-0.5 text-[0.62rem] font-extrabold tracking-wider text-amber-300">
+                              ADMIN
+                            </span>
+                          )}
                           {item.ehVoce && (
-                            <span className="mono ml-2 rounded-full bg-[#ff6a13] px-2 py-0.5 text-[0.64rem] font-extrabold text-[#111]">
+                            <span className="mono rounded-full bg-[#ff6a13] px-2 py-0.5 text-[0.62rem] font-extrabold text-[#111]">
                               VOCÊ
                             </span>
                           )}
